@@ -30,10 +30,7 @@ jobs:
         env:
           NDK_VERSION: 27.2.12479018
 
-      - name: Build the Buddy Engine
-        run: ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018" tools/engine_for_gradle.sh
-
-      - name: Build unsigned release APKs
+      - name: Build unsigned release APKs (no engine)
         run: ./gradlew --no-daemon assembleGithubRelease assembleFdroidRelease
 
       - name: Collect APKs

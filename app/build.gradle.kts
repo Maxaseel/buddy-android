@@ -25,6 +25,9 @@ android {
         targetSdk = 36
         versionCode = appVersionCode
         versionName = appVersionName
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
     }
 
     // Release signing comes from environment variables (set as GitHub Actions secrets).
@@ -58,7 +61,9 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             vcsInfo.include = false
             if (keystorePath != null) signingConfig = signingConfigs.getByName("release")
         }
