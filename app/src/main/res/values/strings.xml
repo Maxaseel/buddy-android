@@ -3733,4 +3733,9 @@
     <string name="voice_bar_language">Language the mic listens for: %1$s</string>
     <string name="voice_bar_too_long">Paused after %1$d minutes. Tap Resume to go on.</string>
     <string name="ime_service_name">Bayan AI Keyboard</string>
+    <string name="subtype_ar">Arabic (العربية)</string>
+    <string name="subtype_en">English</string>
+    <string name="subtype_fr">Français</string>
+    <string name="subtype_es">Español</string>
+    <string name="subtype_tr">Türkçe</string>
 </resources>
