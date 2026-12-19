@@ -1,0 +1,51 @@
+name: Release APK (unsigned)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          submodules: true
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+
+      - name: Build native libraries
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" >/dev/null
+          ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION" native/build.sh
+        env:
+          NDK_VERSION: 27.2.12479018
+
+      - name: Build the Buddy Engine
+        run: ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018" tools/engine_for_gradle.sh
+
+      - name: Build unsigned release APKs
+        run: ./gradlew --no-daemon assembleGithubRelease assembleFdroidRelease
+
+      - name: Collect APKs
+        run: |
+          mkdir -p dist
+          github_apk=$(find app/build/outputs/apk/github/release -name '*.apk' | head -1)
+          fdroid_apk=$(find app/build/outputs/apk/fdroid/release -name '*.apk' | head -1)
+          cp "$github_apk" dist/buddy-github-release-unsigned.apk
+          cp "$fdroid_apk" dist/buddy-fdroid-release-unsigned.apk
+          ls -lh dist
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release-apk-unsigned
+          path: dist/*.apk
