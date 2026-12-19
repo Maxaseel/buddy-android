@@ -1016,6 +1016,8 @@
     <string name="ui_nav_sessions">Sessions</string>
     <!-- Tab: Buddy's settings. -->
     <string name="ui_nav_settings">Settings</string>
+    <!-- Tab: keyboard settings and customization. -->
+    <string name="ui_nav_keyboard">Keyboard</string>
 
     <!-- Accessibility service: pause from the bubble's hold menu, Stop on the control indicator -->
     <!-- Toast when a pause runs out after 5 minutes. -->
