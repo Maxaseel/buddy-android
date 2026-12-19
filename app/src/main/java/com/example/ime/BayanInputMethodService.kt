@@ -92,7 +92,7 @@ class BayanInputMethodService :
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
-    private val app: BayanApplication by lazy { application as BayanApplication }
+    private val app: BayanApplication by lazy { BayanApplication.get(applicationContext) }
     private val settings by lazy { app.settingsRepository }
     private val repository by lazy { app.bayanRepository }
     private val aiService by lazy { app.aiTranslationService }

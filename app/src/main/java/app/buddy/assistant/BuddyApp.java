@@ -15,6 +15,8 @@ public class BuddyApp extends Application {
         // Android dropped it and Buddy may put it back
         BuddyService.restoreAccess(this);
         HomeShortcuts.routinesChanged(this); // routine buttons on the home screen: those of deleted routines greyed out
+        // BayanKeys keyboard integration: seed dictionary / init repos.
+        try { com.example.BayanApplication.Companion.get(this); } catch (Throwable ignored) {}
     }
 
     static Context context() {

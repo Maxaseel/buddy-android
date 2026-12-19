@@ -133,10 +133,10 @@ class MainActivity : ComponentActivity() {
     }
 
     private val viewModel: BayanViewModel by viewModels {
-        BayanViewModel.Factory(application as BayanApplication)
+        BayanViewModel.Factory(BayanApplication.get(applicationContext))
     }
     private val transcriptionViewModel: TranscriptionViewModel by viewModels {
-        TranscriptionViewModel.Factory(application as BayanApplication)
+        TranscriptionViewModel.Factory(BayanApplication.get(applicationContext))
     }
 
     private val pendingMicRequest = kotlinx.coroutines.flow.MutableStateFlow(false)
