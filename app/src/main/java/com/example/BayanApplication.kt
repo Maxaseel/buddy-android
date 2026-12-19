@@ -17,6 +17,8 @@ import kotlinx.coroutines.launch
  */
 class BayanApplication private constructor(context: Context) {
 
+    val appContext: Context = context.applicationContext
+    val contentResolver get() = appContext.contentResolver
     val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     val database: BayanDatabase by lazy { BayanDatabase.getInstance(context) }

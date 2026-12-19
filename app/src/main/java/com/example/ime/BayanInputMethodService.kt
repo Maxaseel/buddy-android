@@ -92,10 +92,10 @@ class BayanInputMethodService :
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
-    private val app: BayanApplication by lazy { BayanApplication.get(applicationContext) }
-    private val settings by lazy { app.settingsRepository }
-    private val repository by lazy { app.bayanRepository }
-    private val aiService by lazy { app.aiTranslationService }
+    private val bayanApp: BayanApplication by lazy { BayanApplication.get(applicationContext) }
+    private val settings by lazy { bayanApp.settingsRepository }
+    private val repository by lazy { bayanApp.bayanRepository }
+    private val aiService by lazy { bayanApp.aiTranslationService }
 
     private val keyboardState = MutableStateFlow(KeyboardUiState())
     private var enabledLanguages: List<KeyboardLanguage> = listOf(KeyboardLanguage.ARABIC, KeyboardLanguage.ENGLISH)

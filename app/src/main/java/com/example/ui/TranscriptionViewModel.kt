@@ -63,9 +63,9 @@ data class TranscriptionUiState(
 
 class TranscriptionViewModel(private val app: BayanApplication) : ViewModel() {
     private val dao = app.database.bayanDao()
-    private val keyStore = DeepgramApiKeyStore(app.applicationContext)
-    private val settingsStore = TranscriptionSettingsStore(app.applicationContext)
-    private val provider: AudioProvider = DeepgramProvider(app.contentResolver)
+    private val keyStore = DeepgramApiKeyStore(app.appContext)
+    private val settingsStore = TranscriptionSettingsStore(app.appContext)
+    private val provider: AudioProvider = DeepgramProvider(app.appContext.contentResolver)
     private val mutableState = MutableStateFlow(TranscriptionUiState())
     val uiState: StateFlow<TranscriptionUiState> = mutableState.asStateFlow()
 
@@ -197,7 +197,7 @@ class TranscriptionViewModel(private val app: BayanApplication) : ViewModel() {
                     )
                     try {
                         val extension = file.name.substringAfterLast('.', "").lowercase()
-                        val mime = app.contentResolver.getType(file.uri)
+                        val mime = app.appContext.contentResolver.getType(file.uri)
                             ?: MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension)
                             ?: "application/octet-stream"
                         val result = withContext(Dispatchers.IO) {
