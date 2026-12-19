@@ -19,6 +19,8 @@
 
 # Buddy
 
+> This repository is built from [ghorbelhamdi/buddy-android](https://github.com/ghorbelhamdi/buddy-android) (Buddy) and integrates BayanKeys keyboard (IME) sources for the Buddy + keyboard merge work.
+
 **A floating chat bubble that lets Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot or Pi use your Android phone.**
 
 Type or say what you want, like "reply to Sam that I'm running late" or "add a Switch 2 to my Amazon cart". Buddy reads the screen, taps and types to get it done, and asks you before anything is sent, posted, bought or deleted.
