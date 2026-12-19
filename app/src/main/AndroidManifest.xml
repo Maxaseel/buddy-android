@@ -5,6 +5,8 @@
     <!-- Background mode only: never asked of the user; Buddy's own adb grants it when they pair it with Wireless
          debugging, so Buddy can switch Wireless debugging on again after a restart of the phone. -->
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <!-- BayanKeys needs it for its backup/export files (system permission is enough on 29+) -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -325,6 +327,19 @@
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
+        </service>
+        <!-- Bayan Keys keyboard (BayanInputMethodService), from the BayanKeys sources -->
+        <service
+            android:name="com.example.ime.BayanInputMethodService"
+            android:exported="true"
+            android:label="@string/ime_service_name"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/method" />
         </service>
     </application>
 </manifest>
