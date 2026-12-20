@@ -2026,9 +2026,9 @@ final class Ui {
 
     // ---------------------------------------------------------------- bottom nav
 
-    static final int NAV_CHATS = 0, NAV_SESSIONS = 1, NAV_SETTINGS = 2, NAV_KEYBOARD = 3;
+    static final int NAV_CHATS = 0, NAV_SESSIONS = 1, NAV_SETTINGS = 2;
 
-    /** Chats · Sessions · Settings · Keyboard as a floating pill; the active item is a filled capsule with its label. */
+    /** Chats · Sessions · Settings; the active item is a filled capsule with its label. */
     static LinearLayout bottomNav(Activity a, int active, int sessionsBadge) {
         LinearLayout bar = row(a);
         bar.setGravity(Gravity.CENTER);
@@ -2039,7 +2039,6 @@ final class Ui {
                 {R.drawable.ms_chat_bubble, a.getString(R.string.ui_nav_chats), MainActivity.class},
                 {R.drawable.ms_terminal, a.getString(R.string.ui_nav_sessions), MonitorActivity.class},
                 {R.drawable.ms_tune, a.getString(R.string.ui_nav_settings), SetupActivity.class},
-                {R.drawable.ic_setting_keyboard_setting, a.getString(R.string.ui_nav_keyboard), com.example.MainActivity.class},
         };
         for (int i = 0; i < items.length; i++) {
             final int idx = i;

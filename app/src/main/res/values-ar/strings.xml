@@ -733,7 +733,6 @@
     <string name="ui_nav_chats">المحادثات</string>
     <string name="ui_nav_sessions">الجلسات</string>
     <string name="ui_nav_settings">الإعدادات</string>
-    <string name="ui_nav_keyboard">لوحة المفاتيح</string>
 
     <!-- Accessibility service: pause from the bubble's hold menu, Stop on the control indicator -->
     <string name="service_pause_expired">استمر الإيقاف المؤقت 5 دقائق، لذا أوقف Buddy المهمة.</string>

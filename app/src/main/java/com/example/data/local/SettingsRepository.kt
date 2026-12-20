@@ -282,12 +282,13 @@ class SettingsRepository(private val context: Context) {
             val buddyId = prefs[Keys.KEYBOARD_BUDDY_PROVIDER_ID].orEmpty().trim()
             val buddyModelPref = prefs[Keys.KEYBOARD_BUDDY_MODEL].orEmpty().trim()
             val resolved = resolveBuddyProviderConfig(buddyId, buddyModelPref)
-            return@map (resolved ?: AiProviderConfig(
-                aiProvider = AiProviderType.CUSTOM,
-                aiApiKey = "",
-                aiModel = "",
-                aiCustomBaseUrl = ""
-            )).copy(
+                ?: AiProviderConfig(
+                    aiProvider = AiProviderType.CUSTOM,
+                    aiApiKey = "",
+                    aiModel = "",
+                    aiCustomBaseUrl = ""
+                )
+            return@map resolved.copy(
                 translationProvider = prefs[Keys.TRANSLATION_PROVIDER]?.let { TranslationProviderType.fromId(it) } ?: TranslationProviderType.USE_AI,
                 translationApiKey = prefs[Keys.TRANSLATION_API_KEY].orEmpty(),
                 translationEndpoint = prefs[Keys.TRANSLATION_ENDPOINT] ?: TranslationProviderType.GOOGLE_TRANSLATE.defaultEndpoint,

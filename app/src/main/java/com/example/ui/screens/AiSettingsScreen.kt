@@ -275,7 +275,7 @@ fun AiSettingsScreen(
                             }
                             var selectedBuddyId by remember(keyboardAiConfig.activeCustomProviderName) { mutableStateOf("") }
                             // best-effort preselect by name match
-                            val currentName = keyboardAiConfig.activeCustomProviderName.removePrefix("Buddy: ").trim()
+                            val currentName = (keyboardAiConfig.activeCustomProviderName ?: "").removePrefix("Buddy: ").trim()
                             val matched = buddyProviders.firstOrNull { it.name == currentName } ?: buddyProviders.firstOrNull()
                             LaunchedEffect(matched?.id) {
                                 if (selectedBuddyId.isBlank() && matched != null) selectedBuddyId = matched.id

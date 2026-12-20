@@ -341,12 +341,5 @@
                 android:name="android.view.im"
                 android:resource="@xml/method" />
         </service>
-
-        <!-- BayanKeys keyboard settings UI (themes, bots, passwords, clipboard, etc.) -->
-        <activity
-            android:name="com.example.MainActivity"
-            android:exported="false"
-            android:label="@string/ui_nav_keyboard"
-            android:windowSoftInputMode="adjustResize" />
     </application>
 </manifest>
