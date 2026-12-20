@@ -1,6 +1,5 @@
 package com.example.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
@@ -10,63 +9,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.data.model.KeyboardFontStyle
 import com.example.data.model.ThemeMode
-
-private val BayanDarkColorScheme = darkColorScheme(
-    primary = Color(0xFF659BF5),
-    onPrimary = DarkOnPrimary,
-    primaryContainer = Color(0xFF659BF5).copy(alpha = 0.22f),
-    onPrimaryContainer = DarkOnPrimaryContainer,
-    secondary = AmberGold,
-    onSecondary = DarkOnSecondary,
-    secondaryContainer = DarkSecondaryContainer,
-    onSecondaryContainer = DarkOnSecondaryContainer,
-    tertiary = DarkTertiary,
-    onTertiary = DarkOnTertiary,
-    tertiaryContainer = DarkTertiaryContainer,
-    onTertiaryContainer = DarkOnTertiaryContainer,
-    background = MidnightSlate,
-    onBackground = DarkOnBackground,
-    surface = DeepNavySurface,
-    onSurface = DarkOnBackground,
-    surfaceVariant = ElevatedSlate,
-    onSurfaceVariant = LightMutedText,
-    outline = Color(0xFF659BF5).copy(alpha = 0.68f),
-    outlineVariant = Color(0xFF2A3C37),
-    error = Color(0xFFFFB4AB),
-    onError = Color(0xFF690005),
-    errorContainer = DarkErrorContainer,
-    onErrorContainer = DarkOnErrorContainer
-)
-
-private val BayanLightColorScheme = lightColorScheme(
-    primary = Color(0xFF659BF5),
-    onPrimary = CrispWhite,
-    primaryContainer = Color(0xFF659BF5).copy(alpha = 0.16f),
-    onPrimaryContainer = LightOnPrimaryContainer,
-    secondary = LightSecondary,
-    onSecondary = CrispWhite,
-    secondaryContainer = Color(0xFFF3E5C9),
-    onSecondaryContainer = LightOnSecondaryContainer,
-    tertiary = LightTertiary,
-    onTertiary = CrispWhite,
-    tertiaryContainer = LightTertiaryContainer,
-    onTertiaryContainer = LightOnTertiaryContainer,
-    background = WarmSand,
-    onBackground = DeepInk,
-    surface = CrispWhite,
-    onSurface = DeepInk,
-    surfaceVariant = IvorySurface,
-    onSurfaceVariant = MutedSlateText,
-    outline = Color(0xFF659BF5).copy(alpha = 0.72f),
-    outlineVariant = LightOutline,
-    error = Color(0xFFBA1A1A),
-    onError = CrispWhite,
-    errorContainer = LightErrorContainer,
-    onErrorContainer = LightOnErrorContainer
-)
 
 private val BayanMaterialShapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp),
@@ -76,6 +22,8 @@ private val BayanMaterialShapes = Shapes(
     extraLarge = RoundedCornerShape(32.dp)
 )
 
+private fun c(argb: Int): Color = Color(argb)
+
 @Composable
 fun BayanTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
@@ -83,29 +31,59 @@ fun BayanTheme(
     fontStyle: KeyboardFontStyle = KeyboardFontStyle.CAIRO,
     content: @Composable () -> Unit
 ) {
-    val fontFamily = fontFamilyFor(fontStyle)
-    val systemDark = isSystemInDarkTheme()
+    val context = LocalContext.current
+    // Follow Buddy's palette (accent/mode/surface) so keyboard settings match the app.
+    app.buddy.assistant.Theme.load(context)
+    val buddyDark = app.buddy.assistant.Ui.DARK
     val useDark = when (themeMode) {
         ThemeMode.DARK -> true
         ThemeMode.LIGHT -> false
-        ThemeMode.SYSTEM, ThemeMode.CUSTOM -> systemDark
+        ThemeMode.SYSTEM, ThemeMode.CUSTOM -> buddyDark
     }
 
-    val baseScheme = if (useDark) BayanDarkColorScheme else BayanLightColorScheme
-    val colorScheme = if (themeMode == ThemeMode.CUSTOM && customAccentColor != null) {
-        val accentOnColor = if (customAccentColor.luminance() > 0.48f) DeepInk else CrispWhite
-        val accentContainerOnColor = if (useDark) Color(0xFFE2F4EF) else Color(0xFF102D27)
-        baseScheme.copy(
-            primary = customAccentColor,
-            onPrimary = accentOnColor,
-            primaryContainer = customAccentColor.copy(alpha = 0.20f),
-            onPrimaryContainer = accentContainerOnColor,
-            outline = customAccentColor.copy(alpha = if (useDark) 0.68f else 0.72f)
-        )
-    } else {
-        baseScheme
-    }
+    val accent = customAccentColor ?: c(app.buddy.assistant.Ui.ACCENT)
+    val onAccent = c(app.buddy.assistant.Ui.ON_ACCENT)
+    val bg = c(app.buddy.assistant.Ui.BG)
+    val card = c(app.buddy.assistant.Ui.CARD)
+    val card2 = c(app.buddy.assistant.Ui.CARD2)
+    val text = c(app.buddy.assistant.Ui.TEXT)
+    val text2 = c(app.buddy.assistant.Ui.TEXT2)
+    val muted = c(app.buddy.assistant.Ui.MUTED)
+    val outline = c(app.buddy.assistant.Ui.OUTLINE)
+    val line = c(app.buddy.assistant.Ui.LINE)
+    val err = c(app.buddy.assistant.Ui.ERR)
+    val errSoft = c(app.buddy.assistant.Ui.ERR_SOFT)
+    val accentSoft = c(app.buddy.assistant.Ui.ACCENT_SOFT)
 
+    val base = if (useDark) darkColorScheme() else lightColorScheme()
+    val colorScheme = base.copy(
+        primary = accent,
+        onPrimary = onAccent,
+        primaryContainer = accentSoft,
+        onPrimaryContainer = text,
+        secondary = accent,
+        onSecondary = onAccent,
+        secondaryContainer = card2,
+        onSecondaryContainer = text,
+        tertiary = accent,
+        onTertiary = onAccent,
+        tertiaryContainer = card2,
+        onTertiaryContainer = text,
+        background = bg,
+        onBackground = text,
+        surface = card,
+        onSurface = text,
+        surfaceVariant = card2,
+        onSurfaceVariant = muted,
+        outline = outline,
+        outlineVariant = line,
+        error = err,
+        onError = if (err.luminance() > 0.45f) Color(0xFF1A1714) else Color.White,
+        errorContainer = errSoft,
+        onErrorContainer = text
+    )
+
+    val fontFamily = fontFamilyFor(fontStyle)
     CompositionLocalProvider(LocalBayanFontFamily provides fontFamily) {
         MaterialTheme(
             colorScheme = colorScheme,

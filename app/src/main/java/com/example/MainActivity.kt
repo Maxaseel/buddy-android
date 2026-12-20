@@ -147,7 +147,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        app.buddy.assistant.Theme.apply(this)
         viewModel.refreshImeStatus(this)
         refreshMicStatus()
         consumeIntentExtras(intent)
@@ -165,7 +165,7 @@ class MainActivity : ComponentActivity() {
 
             BayanTheme(
                 themeMode = appThemeMode,
-                customAccentColor = Color(themeConfig.accentArgb),
+                customAccentColor = null,
                 fontStyle = themeConfig.fontStyle
             ) {
                 CompositionLocalProvider(
