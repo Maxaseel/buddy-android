@@ -118,7 +118,6 @@ private data class NavDestination(
 
 private val destinations = listOf(
     NavDestination(Routes.HOME, "الرئيسية", "Home", Icons.Rounded.Home),
-    NavDestination(Routes.CHAT, "الدردشة", "Chat", Icons.Rounded.ChatBubbleOutline),
     NavDestination(Routes.TRANSCRIPTION, "التفريغ الصوتي", "Transcription", Icons.Rounded.Mic),
     NavDestination(Routes.EXTENSIONS, "الإعدادات والملحقات", "Settings & Extensions", Icons.Rounded.Apps)
 )
