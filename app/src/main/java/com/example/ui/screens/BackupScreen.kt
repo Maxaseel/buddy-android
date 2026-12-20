@@ -6,7 +6,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -15,7 +14,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.CloudUpload
-import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -33,40 +31,51 @@ import com.example.ui.AppStrings.pick
 import com.example.ui.components.common.BayanCard
 import com.example.ui.components.common.BayanPrimaryButton
 import com.example.ui.theme.BayanDimens
-import com.example.ui.theme.BayanShapes
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun BackupScreen(
     isAr: Boolean,
-    onExportBackup: suspend () -> String,
-    onImportBackup: suspend (String) -> Result<Int>,
+    onExportBackup: suspend () -> String = { "" },
+    onImportBackup: suspend (String) -> Result<Int> = { Result.success(0) },
     modifier: Modifier = Modifier
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val scope = rememberCoroutineScope()
     var message by remember { mutableStateOf<String?>(null) }
-    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
-        if (uri != null) scope.launch {
-            message = try {
-                val json = onExportBackup()
-                context.contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { it.write(json) }
-                    ?: error("Unable to open file")
-                pick(isAr, "تم تصدير النسخة الاحتياطية بنجاح", "Backup exported successfully")
-            } catch (_: Throwable) {
-                pick(isAr, "تعذر تصدير النسخة الاحتياطية", "Could not export backup")
-            }
-        }
-    }
+    var busy by remember { mutableStateOf(false) }
+
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri != null) scope.launch {
-            message = try {
-                val json = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-                    ?: error("Unable to read file")
-                val count = onImportBackup(json).getOrThrow()
-                pick(isAr, "تمت الاستعادة بنجاح ($count كلمة)", "Restore completed ($count words)")
-            } catch (_: Throwable) {
-                pick(isAr, "ملف النسخة الاحتياطية غير صالح", "Invalid backup file")
+            busy = true
+            message = pick(isAr, "جارٍ الاستعادة...", "Restoring...")
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    val all = app.buddy.assistant.BackupBridge.restore(context, uri)
+                    all
+                }
+            }
+            busy = false
+            message = result.fold(
+                onSuccess = { all ->
+                    val base = if (all) {
+                        pick(isAr, "تمت الاستعادة. سيُعاد تشغيل Buddy لتطبيقها.", "Restored. Buddy will restart to apply it.")
+                    } else {
+                        pick(isAr, "تمت الاستعادة (بدون ملفات Linux؛ ثبّت Linux ثم أعد الاستعادة). سيُعاد تشغيل Buddy.", "Restored (without Linux files; install Linux then restore again). Buddy will restart.")
+                    }
+                    base
+                },
+                onFailure = {
+                    pick(isAr, "تعذرت الاستعادة: ملف غير صالح أو حدث خطأ.", "Could not restore: invalid file or an error occurred.")
+                }
+            )
+            if (result.isSuccess) {
+                // Restart so restored prefs/chats are read fresh (same as BackupActivity).
+                android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                    app.buddy.assistant.BackupBridge.restart(context)
+                }, 2500)
             }
         }
     }
@@ -98,8 +107,8 @@ fun BackupScreen(
             Text(
                 pick(
                     isAr,
-                    "يحفظ كلمات المرور والنصوص المثبتة وترتيبها والكلمات المتعلمة والتخصيص الكامل للوحة المفاتيح، بما في ذلك الثيم وحجم الأيقونات وأزرار الشريط.",
-                    "Saves passwords, pinned clipboard text and order, learned words, and complete keyboard customization including theme, icon size, and toolbar buttons."
+                    "نسخة واحدة تحفظ كل شيء: محادثاتك وإعدادات Buddy وقواعدك وصورك ومهاراتك ومشاريع الوكلاء وما يحتفظون به من كل محادثة، ومعها بيانات لوحة المفاتيح (كلمات المرور والنصوص المثبتة وترتيبها والكلمات المتعلمة والتخصيص الكامل بما في ذلك الثيم وحجم الأيقونات وأزرار الشريط ومفاتيح API) في ملف واحد داخل Downloads/Buddy. استعده هنا أو على هاتف آخر.",
+                    "One backup saves everything: your Buddy chats, settings, rules, pictures, skills, agent projects and what they keep from each conversation, plus keyboard data (passwords, pinned clipboard text and order, learned words, and full keyboard customization including theme, icon size, toolbar buttons, and API keys) in a single file inside Downloads/Buddy. Restore it here or on another phone."
                 ),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyMedium
@@ -107,45 +116,34 @@ fun BackupScreen(
         }
 
         BayanPrimaryButton(
-            text = pick(isAr, "تصدير نسخة احتياطية", "Export backup"),
-            onClick = { exportLauncher.launch("bayan-keys-backup.json") },
+            text = if (busy) pick(isAr, "جارٍ العمل...", "Working...") else pick(isAr, "تصدير نسخة احتياطية", "Export backup"),
+            onClick = {
+                if (busy) return@BayanPrimaryButton
+                scope.launch {
+                    busy = true
+                    message = pick(isAr, "جارٍ إنشاء النسخة الاحتياطية...", "Creating backup...")
+                    val result = withContext(Dispatchers.IO) {
+                        runCatching { app.buddy.assistant.BackupBridge.create(context) }
+                    }
+                    busy = false
+                    message = result.fold(
+                        onSuccess = { name -> pick(isAr, "تم حفظ النسخة في Downloads/Buddy: $name", "Saved to Downloads/Buddy: $name") },
+                        onFailure = { pick(isAr, "تعذر تصدير النسخة الاحتياطية", "Could not export backup") }
+                    )
+                }
+            },
             icon = Icons.Rounded.CloudUpload,
             modifier = Modifier.fillMaxWidth()
         )
         BayanPrimaryButton(
             text = pick(isAr, "استعادة نسخة احتياطية", "Restore backup"),
-            onClick = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
+            onClick = { if (!busy) importLauncher.launch(arrayOf("application/zip", "application/octet-stream", "*/*")) },
             icon = Icons.Rounded.CloudDownload,
             modifier = Modifier.fillMaxWidth()
         )
 
-        Surface(
-            shape = BayanShapes.medium,
-            color = MaterialTheme.colorScheme.errorContainer,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(
-                modifier = Modifier.padding(BayanDimens.cardPadding),
-                verticalArrangement = Arrangement.spacedBy(BayanDimens.spacingSm)
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(BayanDimens.spacingSm)
-                ) {
-                    Icon(Icons.Rounded.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.onErrorContainer)
-                    Text(
-                        pick(isAr, "تنبيه أمني", "Security warning"),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onErrorContainer
-                    )
-                }
-                Text(
-                    pick(isAr, "ملف النسخة يحتوي على كلمات المرور. احفظه في مكان آمن ولا تشاركه.", "The backup contains passwords. Keep it secure and do not share it."),
-                    color = MaterialTheme.colorScheme.onErrorContainer,
-                    style = MaterialTheme.typography.bodyMedium
-                )
-            }
+        message?.let {
+            Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        message?.let { Text(it, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodyMedium) }
     }
 }

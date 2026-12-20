@@ -166,6 +166,16 @@ final class Backup {
             if (animCrop.isFile()) addFile(z, animCrop, "files/face.anim.crop");
             if (linux.isFile()) addFile(z, linux, "linux.tar.gz");
             if (ocLinux.isFile()) addFile(z, ocLinux, "linux-opencode.tar.gz");
+            // Keyboard: learned words, pinned clipboard/order, passwords, and full settings (theme, sizes, API keys).
+            try {
+                String k = KeyboardBackupBridge.exportJson(c);
+                if (k != null && !k.isEmpty()) {
+                    z.putNextEntry(new ZipEntry("keyboard.json"));
+                    z.write(k.getBytes("UTF-8"));
+                }
+            } catch (Exception e) {
+                android.util.Log.w("Buddy", "backup: keyboard data not included: " + e);
+            }
         } finally {
             linux.delete();
             ocLinux.delete();
@@ -216,7 +226,32 @@ final class Backup {
                 if (e.getName().equals("buddy-backup.txt")) ok = true;
             }
         }
-        if (!ok) throw new IllegalArgumentException(c.getString(R.string.backup_not_one));
+        if (!ok) {
+            // Backward compat: an old keyboard-only JSON backup (not a zip).
+            try (InputStream in2 = c.getContentResolver().openInputStream(uri)) {
+                if (in2 != null) {
+                    java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
+                    pump(in2, bos);
+                    String s = new String(bos.toByteArray(), "UTF-8").trim();
+                    if (s.startsWith("{") && (s.contains("\"learnedWords\"") || s.contains("\"keyboardSettings\"") || s.contains("\"pinnedClipboard\""))) {
+                        KeyboardBackupBridge.importJson(c, s);
+                        Linux.deleteTree(staging);
+                        return true;
+                    }
+                }
+            } catch (Exception ignore) {}
+            throw new IllegalArgumentException(c.getString(R.string.backup_not_one));
+        }
+        // Keyboard data (one combined backup): restore it before the restart reads prefs/state.
+        File kf = new File(staging, "keyboard.json");
+        if (kf.isFile()) {
+            try {
+                String kjson = new String(java.nio.file.Files.readAllBytes(kf.toPath()), "UTF-8");
+                KeyboardBackupBridge.importJson(c, kjson);
+            } catch (Exception e) {
+                android.util.Log.w("Buddy", "backup: keyboard data not restored: " + e);
+            }
+        }
         opencodeLeftOut = false;
         opencodeNoNode = false;
         File linux = new File(staging, "linux.tar.gz"), ocLinux = new File(staging, "linux-opencode.tar.gz");

@@ -733,6 +733,7 @@
     <string name="ui_nav_chats">المحادثات</string>
     <string name="ui_nav_sessions">الجلسات</string>
     <string name="ui_nav_settings">الإعدادات</string>
+    <string name="ui_nav_keyboard">لوحة المفاتيح</string>
 
     <!-- Accessibility service: pause from the bubble's hold menu, Stop on the control indicator -->
     <string name="service_pause_expired">استمر الإيقاف المؤقت 5 دقائق، لذا أوقف Buddy المهمة.</string>
@@ -1725,7 +1726,7 @@
     <string name="github_sign_out_text">يفقد git وGitHub CLI في نظام Linux في Buddy الوصول إلى حسابك.</string>
     <string name="backup_title">النسخ الاحتياطي والنقل</string>
     <string name="backup_row">محادثاتك وإعداداتك في ملف واحد</string>
-    <string name="backup_intro">يحفظ محادثاتك وإعداداتك وقواعدك وصورك ومهاراتك ومشاريع الوكلاء وما يحتفظون به من كل محادثة في ملف واحد داخل Downloads/Buddy. استعده هنا أو على هاتف آخر.</string>
+    <string name="backup_intro">يحفظ كل شيء في ملف واحد داخل Downloads/Buddy: محادثاتك وإعدادات Buddy وقواعدك وصورك ومهاراتك ومشاريع الوكلاء وما يحتفظون به من كل محادثة، ومعها بيانات لوحة المفاتيح (كلمات المرور والنصوص المثبتة وترتيبها والكلمات المتعلمة والتخصيص الكامل بما في ذلك الثيم وحجم الأيقونات وأزرار الشريط ومفاتيح API). استعده هنا أو على هاتف آخر.</string>
     <string name="backup_left_out">لا يتضمن تسجيلات الدخول ولا مفاتيح API: بعد الاستعادة سجّل الدخول من جديد وأضف مفاتيحك. ولا تُحفظ مجلدات البناء في المشاريع.</string>
     <string name="backup_now">انسخ احتياطيًا الآن</string>
     <string name="backup_restore">الاستعادة من نسخة احتياطية</string>

@@ -188,16 +188,7 @@ fun ClipboardDictionaryScreen(
                         placeholder = { Text(pick(isAr, "أضف كلمة أو اسماً...", "Add a word or name...")) },
                         singleLine = true
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                        Button(onClick = { exportLauncher.launch("bayan-keys-backup.json") }, modifier = Modifier.weight(1f)) {
-                            Text(pick(isAr, "تصدير النسخة", "Export backup"))
-                        }
-                        Button(onClick = { importLauncher.launch(arrayOf("application/json", "text/plain")) }, modifier = Modifier.weight(1f)) {
-                            Text(pick(isAr, "استعادة النسخة", "Restore backup"))
-                        }
-                    }
-                    backupMessage?.let { Text(it, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodySmall) }
-                    Text(pick(isAr, "النسخة تشمل كلمات المرور؛ احفظ الملف في مكان آمن.", "The backup includes passwords; keep the file in a secure place."), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                    Text(pick(isAr, "استخدم شاشة النسخ الاحتياطي الموحدة لحفظ كل شيء (اللوحة + Buddy) في ملف واحد.", "Use the unified Backup screen to save everything (keyboard + Buddy) in one file."), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         KeyboardLanguage.entries.forEach { lang ->
                             FilterChip(
