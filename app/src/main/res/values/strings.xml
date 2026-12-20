@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Every text Buddy shows, in English. Translations: res/values-<language>/strings.xml (see CONTRIBUTING.md). -->
 <resources>
-    <string name="app_name" translatable="false">Buddy</string>
-    <string name="service_label">Buddy assistant</string>
+    <string name="app_name">BayanKeys AI</string>
+    <string name="service_label">BayanKeys AI assistant</string>
     <string name="service_description">Shows the Buddy chat bubble and lets the agent you choose (Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot or Pi), running inside Buddy on this phone, read the screen and tap, type and scroll for you. Nothing leaves the phone except what the agent itself sends to its AI service (Anthropic, OpenAI, Google, xAI, GitHub or the provider of your OpenCode or Pi model).</string>
 
     <!-- ===== First run (OnboardingActivity), the Chats home screen (MainActivity), updates, appearance ===== -->
@@ -2163,7 +2163,7 @@
     <string name="later_title">Agent’s message for %1$s</string>
     <string name="later_cancel">Cancel message</string>
     <string name="later_item" translatable="false">%1$s · %2$s</string>
-    <string name="share_label">Ask Buddy</string>
+    <string name="share_label">Ask BayanKeys AI</string>
     <string name="share_title">Share with Buddy</string>
     <string name="share_new_chat">New chat with %1$s</string>
     <!-- Share to Buddy: a shared file over the attachment limit, to a chat with Linux tools on. -->
@@ -3706,7 +3706,7 @@
     <string name="voice_bar_hold_hint">Hold to record, release to send</string>
     <string name="voice_bar_language">Language the mic listens for: %1$s</string>
     <string name="voice_bar_too_long">Paused after %1$d minutes. Tap Resume to go on.</string>
-    <string name="ime_service_name">Bayan AI Keyboard</string>
+    <string name="ime_service_name">BayanKeys AI Keyboard</string>
     <string name="subtype_ar">Arabic (العربية)</string>
     <string name="subtype_en">English</string>
     <string name="subtype_fr">Français</string>

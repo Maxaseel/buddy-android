@@ -16,11 +16,13 @@ android {
             useLegacyPackaging = true
         }
     }
+    // Java/Kotlin package stays as it is: JNI symbols and the keyboard sources are built against it.
+    // The installed app (applicationId) is BayanKeys AI.
     namespace = "app.buddy.assistant"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.buddy.assistant"
+        applicationId = "com.aistudio.bayankeys.kxmpzq"
         minSdk = 30
         targetSdk = 36
         versionCode = appVersionCode

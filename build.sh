@@ -1,12 +1,12 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # Builds a signed release APK on-device with aapt2 + javac + d8 + apksigner.
-# Output: build/buddy-release.apk
+# Output: build/bayankeys-ai-release.apk
 set -euo pipefail
 cd "$(dirname "$0")"
 
 SDK_JAR=${SDK_JAR:-$HOME/android-sdk/android-36/android.jar}
 KEYSTORE=${KEYSTORE:-$HOME/.buddy-keys/release.jks}
-PACKAGE=app.buddy.assistant
+PACKAGE=com.aistudio.bayankeys.kxmpzq
 INFO=app/src/main/java/app/buddy/assistant/BuildInfo.java
 VERSION_NAME=$(sed -n 's/.*VERSION = "\(.*\)";/\1/p' "$INFO")
 VERSION_CODE=$(sed -n 's/.*VERSION_CODE = \([0-9]*\);/\1/p' "$INFO")

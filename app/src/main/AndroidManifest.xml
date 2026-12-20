@@ -265,7 +265,7 @@
 
         <provider
             android:name=".FilesProvider"
-            android:authorities="app.buddy.assistant.files"
+            android:authorities="com.aistudio.bayankeys.kxmpzq.files"
             android:exported="false"
             android:grantUriPermissions="true" />
 

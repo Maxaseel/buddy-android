@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Buddy's UI text in Arabic (Modern Standard Arabic). English source: res/values/strings.xml. -->
 <resources>
-    <string name="service_label">مساعد Buddy</string>
+    <string name="app_name">بايان كيز AI</string>
+    <string name="service_label">مساعد بايان كيز AI</string>
     <string name="service_description">تعرض فقاعة المحادثة في Buddy، وتتيح للوكيل الذي تختاره (Claude Code أو Codex أو OpenCode أو Antigravity أو Grok أو Copilot أو Pi)، الذي يعمل داخل Buddy على هذا الهاتف، قراءة الشاشة والنقر والكتابة والتمرير نيابةً عنك. لا يخرج أي شيء من الهاتف إلا ما يرسله الوكيل نفسه إلى خدمة الذكاء الاصطناعي الخاصة به (Anthropic أو OpenAI أو Google أو xAI أو GitHub أو مزوّد النموذج الذي تستخدمه في OpenCode أو Pi).</string>
 
     <!-- ===== First run (OnboardingActivity), the Chats home screen (MainActivity), updates, appearance ===== -->
@@ -1521,7 +1522,7 @@
     <string name="hub_tool_cancel_scheduled">يلغي رسالة مجدولة</string>
     <string name="later_title">رسالة الوكيل في %1$s</string>
     <string name="later_cancel">إلغاء الرسالة</string>
-    <string name="share_label">اسأل Buddy</string>
+    <string name="share_label">اسأل بايان كيز AI</string>
     <string name="share_title">مشاركة مع Buddy</string>
     <string name="share_new_chat">محادثة جديدة مع %1$s</string>
     <string name="usage_five">5 ساعات %1$d%% · يُعاد ضبطه %2$s</string>

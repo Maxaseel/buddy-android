@@ -7,9 +7,9 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-blue?style=for-the-badge" alt="License: Apache-2.0"></a>
 </p>
 
-# Buddy
+# BayanKeys AI
 
-> Buddy's assistant features with the BayanKeys Arabic keyboard (IME) built in.
+> An Arabic AI keyboard with Buddy's on-phone assistant features built in. Package: `com.aistudio.bayankeys.kxmpzq`.
 
 **A floating chat bubble that lets Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot or Pi use your Android phone.**
 
