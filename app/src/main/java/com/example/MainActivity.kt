@@ -147,7 +147,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        app.buddy.assistant.Theme.apply(this)
+        app.buddy.assistant.KeyboardThemeBridge.apply(this)
         viewModel.refreshImeStatus(this)
         refreshMicStatus()
         consumeIntentExtras(intent)

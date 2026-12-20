@@ -33,27 +33,27 @@ fun BayanTheme(
 ) {
     val context = LocalContext.current
     // Follow Buddy's palette (accent/mode/surface) so keyboard settings match the app.
-    app.buddy.assistant.Theme.load(context)
-    val buddyDark = app.buddy.assistant.Ui.DARK
+    app.buddy.assistant.KeyboardThemeBridge.load(context)
+    val buddyDark = app.buddy.assistant.KeyboardThemeBridge.isDark()
     val useDark = when (themeMode) {
         ThemeMode.DARK -> true
         ThemeMode.LIGHT -> false
         ThemeMode.SYSTEM, ThemeMode.CUSTOM -> buddyDark
     }
 
-    val accent = customAccentColor ?: c(app.buddy.assistant.Ui.ACCENT)
-    val onAccent = c(app.buddy.assistant.Ui.ON_ACCENT)
-    val bg = c(app.buddy.assistant.Ui.BG)
-    val card = c(app.buddy.assistant.Ui.CARD)
-    val card2 = c(app.buddy.assistant.Ui.CARD2)
-    val text = c(app.buddy.assistant.Ui.TEXT)
-    val text2 = c(app.buddy.assistant.Ui.TEXT2)
-    val muted = c(app.buddy.assistant.Ui.MUTED)
-    val outline = c(app.buddy.assistant.Ui.OUTLINE)
-    val line = c(app.buddy.assistant.Ui.LINE)
-    val err = c(app.buddy.assistant.Ui.ERR)
-    val errSoft = c(app.buddy.assistant.Ui.ERR_SOFT)
-    val accentSoft = c(app.buddy.assistant.Ui.ACCENT_SOFT)
+    val accent = customAccentColor ?: c(app.buddy.assistant.KeyboardThemeBridge.accent())
+    val onAccent = c(app.buddy.assistant.KeyboardThemeBridge.onAccent())
+    val bg = c(app.buddy.assistant.KeyboardThemeBridge.bg())
+    val card = c(app.buddy.assistant.KeyboardThemeBridge.card())
+    val card2 = c(app.buddy.assistant.KeyboardThemeBridge.card2())
+    val text = c(app.buddy.assistant.KeyboardThemeBridge.text())
+    val text2 = c(app.buddy.assistant.KeyboardThemeBridge.text2())
+    val muted = c(app.buddy.assistant.KeyboardThemeBridge.muted())
+    val outline = c(app.buddy.assistant.KeyboardThemeBridge.outline())
+    val line = c(app.buddy.assistant.KeyboardThemeBridge.line())
+    val err = c(app.buddy.assistant.KeyboardThemeBridge.err())
+    val errSoft = c(app.buddy.assistant.KeyboardThemeBridge.errSoft())
+    val accentSoft = c(app.buddy.assistant.KeyboardThemeBridge.accentSoft())
 
     val base = if (useDark) darkColorScheme() else lightColorScheme()
     val colorScheme = base.copy(
