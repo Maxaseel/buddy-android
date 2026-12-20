@@ -78,8 +78,14 @@ enum class AiProviderType(
         defaultBaseUrl = "https://api.deepseek.com/v1/chat/completions"
     );
 
-    fun isApiKeyOptional(customBaseUrl: String? = null): Boolean =
-        !requiresApiKey || (this == CUSTOM && customBaseUrl.orEmpty().trimEnd('/').endsWith("api.live", ignoreCase = true))
+    fun isApiKeyOptional(customBaseUrl: String? = null): Boolean {
+        if (!requiresApiKey) return true
+        val url = customBaseUrl.orEmpty().trim().lowercase()
+        if (this == CUSTOM && url.trimEnd('/').endsWith("api.live")) return true
+        // Local/self-hosted Buddy providers may not need an API key.
+        if (url.startsWith("http://localhost") || url.startsWith("http://127.0.0.1") || url.startsWith("https://127.0.0.1") || url.startsWith("http://10.") || url.startsWith("http://192.168.") || url.startsWith("http://172.16.") || url.startsWith("http://172.17.") || url.startsWith("http://172.18.") || url.startsWith("http://172.19.") || url.startsWith("http://100.")) return true
+        return false
+    }
 
     fun supportsFeature(feature: String): Boolean = when (feature.lowercase()) {
         "chat" -> true
@@ -812,6 +818,7 @@ data class KeyboardSizeConfig(
 
 enum class KeyboardAiMode(val id: String, val labelAr: String, val labelEn: String) {
     SAME_AS_CHAT("same_as_chat", "نفس مزود الدردشة", "Same as chat"),
+    BUDDY_PROVIDER("buddy_provider", "مزود من Buddy (منفصل)", "Buddy provider (separate)"),
     CUSTOM("custom", "مزود مخصص للوحة", "Custom for keyboard"),
     OFF("off", "إيقاف ذكاء اللوحة", "Keyboard AI off");
 

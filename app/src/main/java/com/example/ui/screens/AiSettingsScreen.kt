@@ -62,6 +62,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -78,6 +79,15 @@ import com.example.ui.FetchedModelsState
 import com.example.ui.components.ProviderBrandIcon
 import com.example.ui.components.common.BayanCard
 import com.example.ui.components.common.BayanSectionHeader
+
+private data class BuddyProviderOption(
+    val id: String,
+    val name: String,
+    val model: String,
+    val models: List<String>,
+    val local: Boolean,
+    val hasKey: Boolean
+)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -111,6 +121,7 @@ fun AiSettingsScreen(
     onSetKeyboardAiMode: (com.example.data.model.KeyboardAiMode) -> Unit,
     onSelectKeyboardAiProvider: (AiProviderType) -> Unit,
     onSaveKeyboardAiCredentials: (AiProviderType, String, String, String?) -> Unit,
+    onSetKeyboardBuddyProvider: (String, String) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier
 ) {
     val editingKeyboardAi = keyboardAiMode == com.example.data.model.KeyboardAiMode.CUSTOM
@@ -210,8 +221,13 @@ fun AiSettingsScreen(
                                 "Choose where keyboard features (proofread/translate/bots) get AI: same as chat, a custom keyboard provider, or off."
                             )
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            listOf(KeyboardAiMode.SAME_AS_CHAT, KeyboardAiMode.CUSTOM, KeyboardAiMode.OFF).forEach { mode ->
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf(
+                                KeyboardAiMode.SAME_AS_CHAT,
+                                KeyboardAiMode.BUDDY_PROVIDER,
+                                KeyboardAiMode.CUSTOM,
+                                KeyboardAiMode.OFF
+                            ).forEach { mode ->
                                 val selected = keyboardAiMode == mode
                                 Surface(
                                     onClick = { onSetKeyboardAiMode(mode) },
@@ -229,10 +245,104 @@ fun AiSettingsScreen(
                         }
                         val effective = when (keyboardAiMode) {
                             KeyboardAiMode.SAME_AS_CHAT -> pick(isAr, "يستخدم حالياً: مزود الدردشة (" + keyboardAiConfig.activeDisplayName + ")", "Currently uses: chat provider (" + keyboardAiConfig.activeDisplayName + ")")
+                            KeyboardAiMode.BUDDY_PROVIDER -> pick(isAr, "يستخدم مزوداً من Buddy بشكل منفصل عن الدردشة: " + keyboardAiConfig.activeDisplayName.ifBlank { "لم يتم الاختيار" }, "Uses a Buddy provider separately from chat: " + keyboardAiConfig.activeDisplayName.ifBlank { "Not selected" })
                             KeyboardAiMode.CUSTOM -> pick(isAr, "مخصص للوحة: " + keyboardAiConfig.activeDisplayName + " — احفظ الإعدادات أدناه بعد اختيار المزود.", "Custom for keyboard: " + keyboardAiConfig.activeDisplayName + " — pick a provider below and save.")
                             KeyboardAiMode.OFF -> pick(isAr, "ميزات ذكاء اللوحة متوقفة (الكتابة العادية تعمل).", "Keyboard AI features are off (normal typing still works).")
                         }
                         Text(effective, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+                        if (keyboardAiMode == KeyboardAiMode.BUDDY_PROVIDER) {
+                            val ctx = LocalContext.current
+                            val buddyProviders = remember(ctx) {
+                                runCatching {
+                                    val arr = org.json.JSONArray(app.buddy.assistant.KeyboardAiBridge.listProvidersJson(ctx))
+                                    (0 until arr.length()).mapNotNull { i ->
+                                        val o = arr.optJSONObject(i) ?: return@mapNotNull null
+                                        val id = o.optString("id").trim()
+                                        if (id.isBlank()) return@mapNotNull null
+                                        val modelsArr = o.optJSONArray("models") ?: org.json.JSONArray()
+                                        val models = (0 until modelsArr.length()).mapNotNull { j -> modelsArr.optString(j).trim().takeIf { it.isNotBlank() } }
+                                        BuddyProviderOption(
+                                            id = id,
+                                            name = o.optString("name", id),
+                                            model = o.optString("model", ""),
+                                            models = models,
+                                            local = o.optBoolean("local", false),
+                                            hasKey = o.optBoolean("hasKey", false)
+                                        )
+                                    }
+                                }.getOrElse { emptyList() }
+                            }
+                            var selectedBuddyId by remember(keyboardAiConfig.activeCustomProviderName) { mutableStateOf("") }
+                            // best-effort preselect by name match
+                            val currentName = keyboardAiConfig.activeCustomProviderName.removePrefix("Buddy: ").trim()
+                            val matched = buddyProviders.firstOrNull { it.name == currentName } ?: buddyProviders.firstOrNull()
+                            LaunchedEffect(matched?.id) {
+                                if (selectedBuddyId.isBlank() && matched != null) selectedBuddyId = matched.id
+                            }
+                            val selectedBuddy = buddyProviders.firstOrNull { it.id == selectedBuddyId } ?: matched
+                            var buddyModel by remember(selectedBuddy?.id, keyboardAiConfig.aiModel) {
+                                mutableStateOf(keyboardAiConfig.aiModel.ifBlank { selectedBuddy?.model.orEmpty() })
+                            }
+
+                            if (buddyProviders.isEmpty()) {
+                                Text(
+                                    pick(isAr, "لا توجد مزودات مُعدّة في Buddy. أضف مزوداً من إعدادات Buddy أولاً.", "No Buddy providers configured. Add one in Buddy settings first."),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.error
+                                )
+                            } else {
+                                Text(pick(isAr, "اختر مزود Buddy", "Choose Buddy provider"), style = MaterialTheme.typography.labelLarge)
+                                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    buddyProviders.forEach { p ->
+                                        val selected = selectedBuddy?.id == p.id
+                                        FilterChip(
+                                            selected = selected,
+                                            onClick = {
+                                                selectedBuddyId = p.id
+                                                buddyModel = p.model
+                                                onSetKeyboardBuddyProvider(p.id, p.model)
+                                            },
+                                            label = { Text(p.name) }
+                                        )
+                                    }
+                                }
+                                OutlinedTextField(
+                                    value = buddyModel,
+                                    onValueChange = { buddyModel = it },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    label = { Text(pick(isAr, "الموديل (من مزود Buddy)", "Model (from Buddy provider)")) },
+                                    singleLine = true
+                                )
+                                if (selectedBuddy != null && selectedBuddy.models.isNotEmpty()) {
+                                    Text(pick(isAr, "نماذج متاحة:", "Available models:"), style = MaterialTheme.typography.labelMedium)
+                                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        selectedBuddy.models.take(30).forEach { m ->
+                                            FilterChip(
+                                                selected = buddyModel == m,
+                                                onClick = { buddyModel = m; onSetKeyboardBuddyProvider(selectedBuddy.id, m) },
+                                                label = { Text(m, maxLines = 1) }
+                                            )
+                                        }
+                                    }
+                                }
+                                Button(
+                                    onClick = { selectedBuddy?.let { onSetKeyboardBuddyProvider(it.id, buddyModel.ifBlank { it.model }) } },
+                                    enabled = selectedBuddy != null
+                                ) {
+                                    Text(pick(isAr, "استخدام هذا المزود للوحة", "Use this provider for keyboard"))
+                                }
+                                Text(
+                                    pick(
+                                        isAr,
+                                        "سيُستخدم هذا المزود لميزات اللوحة فقط (تصحيح/ترجمة/بوتات) بشكل منفصل عن دردشة Buddy.",
+                                        "This provider is used for keyboard features only (proofread/translate/bots), separate from Buddy chat."
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
                     }
                 }
 

@@ -525,6 +525,10 @@ class BayanViewModel(
         viewModelScope.launch { settings.updateKeyboardAiCredentials(provider, apiKey, model, customBaseUrl) }
     }
 
+    fun setKeyboardBuddyProvider(providerId: String, model: String) {
+        viewModelScope.launch { settings.setKeyboardBuddyProvider(providerId, model) }
+    }
+
     fun fetchChatModels() {
         val config = chatAiConfig.value
         val providerKey = chatModelProviderKey(config)

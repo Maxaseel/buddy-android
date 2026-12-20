@@ -682,7 +682,8 @@ private fun BayanAppShell(
                             onSaveYouSearchApiKey = viewModel::saveYouSearchApiKey,
                             onSetKeyboardAiMode = viewModel::setKeyboardAiMode,
                             onSelectKeyboardAiProvider = viewModel::selectKeyboardAiProvider,
-                            onSaveKeyboardAiCredentials = viewModel::saveKeyboardAiCredentials
+                            onSaveKeyboardAiCredentials = viewModel::saveKeyboardAiCredentials,
+                            onSetKeyboardBuddyProvider = viewModel::setKeyboardBuddyProvider
                         )
                     }
                     composable(Routes.THEME) {

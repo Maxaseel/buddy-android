@@ -124,12 +124,14 @@ class SettingsRepository(private val context: Context) {
         val TARGET_TRANSLATE_LANG = stringPreferencesKey("target_translate_lang")
 
         // Keyboard AI (separate from chat)
-        val KEYBOARD_AI_MODE = stringPreferencesKey("keyboard_ai_mode") // same_as_chat | custom | off
+        val KEYBOARD_AI_MODE = stringPreferencesKey("keyboard_ai_mode") // same_as_chat | buddy_provider | custom | off
         val KEYBOARD_AI_PROVIDER = stringPreferencesKey("keyboard_ai_provider")
         val KEYBOARD_CUSTOM_ID = longPreferencesKey("keyboard_custom_provider_id")
         val KEYBOARD_CUSTOM_NAME = stringPreferencesKey("keyboard_custom_provider_name")
         val KEYBOARD_CUSTOM_API_KEY = stringPreferencesKey("keyboard_custom_api_key")
         val KEYBOARD_CUSTOM_BASE_URL = stringPreferencesKey("keyboard_custom_base_url")
+        val KEYBOARD_BUDDY_PROVIDER_ID = stringPreferencesKey("keyboard_buddy_provider_id")
+        val KEYBOARD_BUDDY_MODEL = stringPreferencesKey("keyboard_buddy_model")
 
         // Toolbar Icon Visibility & Order
         val TB_ORDER = stringPreferencesKey("tb_order")
@@ -272,10 +274,28 @@ class SettingsRepository(private val context: Context) {
     }
 
     /** Effective config for keyboard AI actions (proofread/translate/rewrite/bots).
-     *  SAME_AS_CHAT reuses the chat provider config; CUSTOM uses a separate keyboard provider;
-     *  OFF should be handled by callers (show a friendly message). */
+     *  SAME_AS_CHAT reuses the chat provider config; BUDDY_PROVIDER uses a provider/model
+     *  configured in Buddy (separately from chat); CUSTOM uses a keyboard-only provider; OFF disables. */
     val keyboardAiConfigFlow: Flow<AiProviderConfig> = context.bayanDataStore.data.map { prefs ->
         val mode = KeyboardAiMode.fromId(prefs[Keys.KEYBOARD_AI_MODE])
+        if (mode == KeyboardAiMode.BUDDY_PROVIDER) {
+            val buddyId = prefs[Keys.KEYBOARD_BUDDY_PROVIDER_ID].orEmpty().trim()
+            val buddyModelPref = prefs[Keys.KEYBOARD_BUDDY_MODEL].orEmpty().trim()
+            val resolved = resolveBuddyProviderConfig(buddyId, buddyModelPref)
+            return@map (resolved ?: AiProviderConfig(
+                aiProvider = AiProviderType.CUSTOM,
+                aiApiKey = "",
+                aiModel = "",
+                aiCustomBaseUrl = ""
+            )).copy(
+                translationProvider = prefs[Keys.TRANSLATION_PROVIDER]?.let { TranslationProviderType.fromId(it) } ?: TranslationProviderType.USE_AI,
+                translationApiKey = prefs[Keys.TRANSLATION_API_KEY].orEmpty(),
+                translationEndpoint = prefs[Keys.TRANSLATION_ENDPOINT] ?: TranslationProviderType.GOOGLE_TRANSLATE.defaultEndpoint,
+                defaultTargetLanguage = prefs[Keys.TARGET_TRANSLATE_LANG]?.let { TargetTranslateLanguage.fromCode(it) } ?: TargetTranslateLanguage.ENGLISH,
+                youSearchApiKey = prefs[Keys.YOU_SEARCH_API_KEY].orEmpty()
+            )
+        }
+
         val useChat = mode != KeyboardAiMode.CUSTOM
         val provider = if (useChat) {
             prefs[Keys.CHAT_AI_PROVIDER]?.let { AiProviderType.fromId(it) }
@@ -314,6 +334,41 @@ class SettingsRepository(private val context: Context) {
             defaultTargetLanguage = prefs[Keys.TARGET_TRANSLATE_LANG]?.let { TargetTranslateLanguage.fromCode(it) } ?: TargetTranslateLanguage.ENGLISH,
             youSearchApiKey = prefs[Keys.YOU_SEARCH_API_KEY].orEmpty()
         )
+    }
+
+    private fun resolveBuddyProviderConfig(providerId: String, modelOverride: String): AiProviderConfig? {
+        if (providerId.isBlank()) return null
+        return try {
+            val raw = app.buddy.assistant.KeyboardAiBridge.getProviderJson(context, providerId) ?: return null
+            val obj = org.json.JSONObject(raw)
+            val name = obj.optString("name", providerId)
+            val openai = obj.optString("openai", "").trim()
+            val anthropic = obj.optString("anthropic", "").trim()
+            val defaultModel = obj.optString("model", "").trim()
+            val model = modelOverride.ifBlank { defaultModel }
+            val key = app.buddy.assistant.KeyboardAiBridge.getProviderKey(context, providerId)
+            when {
+                openai.isNotBlank() -> AiProviderConfig(
+                    aiProvider = AiProviderType.CUSTOM,
+                    activeCustomProviderId = null,
+                    activeCustomProviderName = "Buddy: $name",
+                    aiApiKey = key,
+                    aiModel = model,
+                    aiCustomBaseUrl = openai
+                )
+                anthropic.isNotBlank() -> AiProviderConfig(
+                    aiProvider = AiProviderType.ANTHROPIC,
+                    activeCustomProviderId = null,
+                    activeCustomProviderName = "Buddy: $name",
+                    aiApiKey = key,
+                    aiModel = model,
+                    aiCustomBaseUrl = anthropic
+                )
+                else -> null
+            }
+        } catch (_: Exception) {
+            null
+        }
     }
 
     /** Chat provider/model are isolated from the keyboard provider and its saved selection. */
@@ -791,6 +846,14 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setKeyboardAiMode(mode: KeyboardAiMode) {
         context.bayanDataStore.edit { it[Keys.KEYBOARD_AI_MODE] = mode.id }
+    }
+
+    suspend fun setKeyboardBuddyProvider(providerId: String, model: String) {
+        context.bayanDataStore.edit { prefs ->
+            prefs[Keys.KEYBOARD_AI_MODE] = KeyboardAiMode.BUDDY_PROVIDER.id
+            prefs[Keys.KEYBOARD_BUDDY_PROVIDER_ID] = providerId.trim()
+            prefs[Keys.KEYBOARD_BUDDY_MODEL] = model.trim()
+        }
     }
 
     suspend fun selectKeyboardAiProvider(provider: AiProviderType) {

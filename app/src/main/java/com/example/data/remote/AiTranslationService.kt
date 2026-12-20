@@ -824,7 +824,7 @@ class AiTranslationService(private val appContext: Context? = null) {
                     model, systemPrompt, userPrompt, config.stream, webSearchEnabled, deepThinkingEnabled
                 )
                 AiProviderType.GEMINI -> callGemini(apiKey, model, systemPrompt, userPrompt)
-                AiProviderType.ANTHROPIC -> callAnthropic(apiKey, model, systemPrompt, userPrompt)
+                AiProviderType.ANTHROPIC -> callAnthropic(apiKey, model, systemPrompt, userPrompt, config.aiCustomBaseUrl)
                 AiProviderType.OPENAI,
                 AiProviderType.GROQ,
                 AiProviderType.OPENROUTER,
@@ -1114,7 +1114,8 @@ class AiTranslationService(private val appContext: Context? = null) {
         apiKey: String,
         model: String,
         systemPrompt: String,
-        userPrompt: String
+        userPrompt: String,
+        baseUrlOverride: String = ""
     ): Result<String> {
         val bodyJson = JSONObject().apply {
             put("model", model)
@@ -1124,8 +1125,9 @@ class AiTranslationService(private val appContext: Context? = null) {
                 JSONObject().put("role", "user").put("content", userPrompt)
             ))
         }
+        val endpoint = baseUrlOverride.trim().ifBlank { AiProviderType.ANTHROPIC.defaultBaseUrl }
         val request = Request.Builder()
-            .url(AiProviderType.ANTHROPIC.defaultBaseUrl)
+            .url(endpoint)
             .post(bodyJson.toString().toRequestBody(jsonMediaType))
             .header("x-api-key", apiKey)
             .header("anthropic-version", "2023-06-01")

@@ -105,7 +105,10 @@ class BayanInputMethodService :
     private var keyboardAiConfig = AiProviderConfig()
 
     private val effectiveAiConfig: AiProviderConfig
-        get() = if (keyboardAiMode == KeyboardAiMode.CUSTOM) keyboardAiConfig else aiConfig
+        get() = when (keyboardAiMode) {
+            KeyboardAiMode.CUSTOM, KeyboardAiMode.BUDDY_PROVIDER -> keyboardAiConfig
+            KeyboardAiMode.SAME_AS_CHAT, KeyboardAiMode.OFF -> aiConfig
+        }
     private var gradualPasteConfig = GradualPasteConfig()
     private val decorationStyles: List<String> by lazy {
         resources.getStringArray(app.buddy.assistant.R.array.arabic_decoration_list).toList()
