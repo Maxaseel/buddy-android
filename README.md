@@ -3,23 +3,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ghorbelhamdi/buddy-android/releases/latest"><img src="https://img.shields.io/github/v/release/ghorbelhamdi/buddy-android?style=for-the-badge&label=release" alt="Latest release"></a>
-  <a href="https://github.com/ghorbelhamdi/buddy-android/releases"><img src="https://img.shields.io/github/downloads/ghorbelhamdi/buddy-android/total?style=for-the-badge" alt="Downloads"></a>
-  <a href="https://f-droid.org/packages/app.buddy.assistant/"><img src="https://img.shields.io/f-droid/v/app.buddy.assistant?style=for-the-badge&logo=fdroid&logoColor=white" alt="Buddy on F-Droid"></a>
   <img src="https://img.shields.io/badge/Android-11%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 11+">
-  <a href="https://www.producthunt.com/products/buddy-20"><img src="https://img.shields.io/badge/Product_Hunt-Buddy-DA552F?style=for-the-badge&logo=producthunt&logoColor=white" alt="Buddy on Product Hunt"></a>
-  <a href="https://glama.ai/mcp/servers/ghorbelhamdi/buddy-android"><img src="https://glama.ai/mcp/servers/ghorbelhamdi/buddy-android/badges/score.svg" alt="Buddy MCP server on Glama" height="28"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-blue?style=for-the-badge" alt="License: Apache-2.0"></a>
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/289557"><img src="https://trendshift.io/api/badge/repositories/289557" alt="Buddy on Trendshift: #3 on GitHub Trending for Java" width="250" height="55"></a><br>
-  <sub>#3 on GitHub Trending for Java</sub>
 </p>
 
 # Buddy
 
-> This repository is built from [ghorbelhamdi/buddy-android](https://github.com/ghorbelhamdi/buddy-android) (Buddy) and integrates BayanKeys keyboard (IME) sources for the Buddy + keyboard merge work.
+> Buddy's assistant features with the BayanKeys Arabic keyboard (IME) built in.
 
 **A floating chat bubble that lets Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot or Pi use your Android phone.**
 
@@ -27,7 +17,7 @@ Type or say what you want, like "reply to Sam that I'm running late" or "add a S
 
 It runs inside the app, on your own plan: [Claude Code](https://docs.claude.com/en/docs/claude-code) with your Claude plan, Codex with your ChatGPT plan, Google's [Antigravity CLI](https://antigravity.google) with your Google account, xAI's [Grok Build](https://x.ai/build) with your Google or X account, [GitHub Copilot CLI](https://github.com/github/copilot-cli) with your GitHub Copilot plan (Copilot Free works too), [Pi](https://pi.dev) with the plan or API key you connect to it, or [OpenCode](https://opencode.ai) with its free models and no account at all. No PC, no adb, no root, and no API key needed (you can add keys for other services, such as DeepSeek or OpenRouter, and use them with Claude Code, Codex or OpenCode).
 
-<p align="center"><a href="https://github.com/ghorbelhamdi/buddy-android/releases/latest/download/buddy.apk"><b>Download the APK</b></a> · <a href="https://f-droid.org/packages/app.buddy.assistant/">F-Droid</a> · <a href="https://ghorbelhamdi.github.io/buddy-android/">Website</a> · Android 11+, 64-bit</p>
+<p align="center">Android 11+, 64-bit · keyboard built in</p>
 
 <div align="center">
 
@@ -92,7 +82,7 @@ Buddy is a normal Android app with an accessibility service, the kind of permiss
 
 You need a 64-bit Android 11+ phone, plus a Claude, ChatGPT or Google account for those agents (Grok: a Google or X account; Copilot: a GitHub account; Pi: any plan or API key it supports). OpenCode's free models need no account.
 
-1. **Install Buddy:** [download buddy.apk](https://github.com/ghorbelhamdi/buddy-android/releases/latest/download/buddy.apk) and open it, or get it from [F-Droid](https://f-droid.org/packages/app.buddy.assistant/). The APK updates itself; on F-Droid each version arrives a few days later, and F-Droid updates it for you. Both are the same app with the same signature, so you can switch between them without reinstalling. Buddy also installs the apps it builds for you. (Google Play turned Buddy down for production: its policy doesn't allow apps that use accessibility to carry out tasks.)
+1. **Install the app:** install the APK built from this repository and open it. Buddy also installs the apps it builds for you.
 2. **Follow the setup guide** that opens on first launch: pick your agent, turn on the accessibility service, install and sign in, and try a first task.
 
 **Install blocked or "Restricted setting"?** See [Setup in detail](docs/GUIDE.md#setup-in-detail).
@@ -114,7 +104,7 @@ What to expect, from tests on an RTX 2060 Super (8 GB): Qwen3 8B and Qwen3 4B ha
 
 ## Updating
 
-Install the new APK over the old one: chats, settings and sign-ins stay (don't uninstall first). You can also ask Buddy to *"update yourself"*, or let [Obtainium](https://obtainium.imranr.dev) or F-Droid do it ([how](docs/GUIDE.md#updating)).
+Install the new APK over the old one: chats, settings and sign-ins stay (don't uninstall first).
 
 ## Security
 
@@ -144,8 +134,6 @@ More in [Security in detail](docs/GUIDE.md#security-in-detail). Found a problem?
 - [Benchmark](benchmark/README.md): which model uses a phone best
 - [Privacy policy](docs/PRIVACY.md)
 
-**In the press:** [ProPakistani](https://propakistani.pk/2026/10/12/this-free-android-app-lets-claude-code-use-your-phone/), [The Neutral](https://theneutral.pk/this-free-android-app-lets-ai-control-your-phone-without-a-pc/), [Trendshift](https://trendshift.io/repositories/289557) (October 2026)
-
 ## Contributing
 
 Bug reports, ideas, translation fixes and code are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). For code, start with an issue. If Buddy is useful to you, a ⭐ helps other people find it.
@@ -153,7 +141,7 @@ Bug reports, ideas, translation fixes and code are welcome: see [CONTRIBUTING.md
 ## For developers
 
 ```
-git clone --recurse-submodules https://github.com/ghorbelhamdi/buddy-android.git
+git clone --recurse-submodules https://github.com/Maxaseel/buddy-android.git
 ./gradlew assembleRelease     # Android Studio / Gradle
 ./build.sh                    # on the phone in Termux, no Gradle → build/buddy-release.apk
 ```

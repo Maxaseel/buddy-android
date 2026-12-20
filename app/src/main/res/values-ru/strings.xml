@@ -223,36 +223,20 @@
 
     <!-- Buddy's own updates (GitHub version): notification, update sheet and messages. -->
     <!-- Notification category name in Android's notification settings for Buddy. -->
-    <string name="update_channel_name">Обновления Buddy</string>
     <!-- Notification and sheet title. %1$s = the new version number, e.g. 2.1.14. -->
-    <string name="update_available_title">Доступен Buddy %1$s</string>
     <!-- %1$s = the installed version number. -->
-    <string name="update_notification_text">У вас версия %1$s. Нажмите, чтобы узнать, что нового, и обновить. Чаты сохранятся.</string>
     <!-- Verb: download and install the new version. Notification button and sheet button (half width). Keep short. -->
     <string name="update_action">Обновить</string>
     <!-- Notification button: stop update notifications. Keep short. -->
-    <string name="update_mute">Не уведомлять</string>
     <!-- "Settings" = Buddy's own Settings tab (its Update notices switch). -->
-    <string name="update_muted">Уведомлений об обновлениях больше не будет. Их можно снова включить в разделе «Настройки».</string>
-    <string name="update_checking">Проверка обновлений…</string>
-    <string name="update_check_failed">Не удалось связаться с GitHub. Повторите попытку позже.</string>
     <!-- %1$s = the installed version number. -->
-    <string name="update_up_to_date">Buddy %1$s — последняя версия.</string>
     <!-- Under the sheet title. %1$s = the installed version number. -->
-    <string name="update_sheet_text">У вас версия %1$s. После обновления сохранятся ваши чаты, настройки и входы в аккаунты.</string>
     <!-- Sheet button (half width): close without updating. -->
-    <string name="update_later">Позже</string>
     <!-- On the Update button while the new version downloads. -->
-    <string name="update_downloading">Загрузка…</string>
     <!-- "Update" = the button (update_action). -->
-    <string name="update_needs_permission">Разрешите Buddy устанавливать приложения, затем снова нажмите «Обновить».</string>
     <!-- Why an update failed (%1$s of update_failed_manual). buddy.apk is a file name. -->
-    <string name="update_error_no_apk">В этом выпуске пока нет файла buddy.apk.</string>
     <!-- %1$s = the system's technical error message (usually English). -->
-    <string name="update_error_download">Не удалось загрузить файл (%1$s).</string>
-    <string name="update_error_not_newer">Загруженный файл не является более новой версией Buddy, поэтому он не был открыт.</string>
     <!-- Message after a failed update. %1$s = what went wrong (an update_error_ sentence); %2$s = the web address of the latest release; %3$s = the web address of the update instructions. Obtainium is an app name. -->
-    <string name="update_failed_manual">%1$s Новую версию также можно скачать по адресу %2$s (buddy.apk) или получать через Obtainium с автоматическими обновлениями (см. %3$s).</string>
 
     <!-- Settings, Appearance: option names. -->
     <!-- Light/dark mode, segmented control: keep short. System = follow the phone's setting. -->
@@ -877,8 +861,6 @@
     <string name="hub_tool_asking">Вопрос: %1$s</string>
     <string name="hub_tool_point_out">Отмечает: %1$s</string>
     <string name="hub_tool_point_out_any">Отмечает что-то на экране</string>
-    <string name="hub_tool_update_download">Загрузка обновления Buddy</string>
-    <string name="hub_tool_update_check">Проверка обновлений Buddy</string>
     <!-- %1$s = what is searched for. -->
     <string name="hub_tool_web_search">Поиск в интернете: %1$s</string>
     <!-- Reading a web page. %1$s = web address. -->
@@ -1488,11 +1470,7 @@
     <string name="voice_card_hint">Скажите одобрить или отклонить.</string>
     <string name="voice_card_yes">одобрить,одобряю,да,окей,ок,хорошо,давай</string>
     <string name="voice_card_no">отклонить,отклоняю,нет,стоп,отмена,отменить</string>
-    <string name="setup_update_notices">Уведомления об обновлениях</string>
-    <string name="setup_update_notices_info">Buddy раз в день проверяет GitHub и сообщает, когда выходит новая версия.</string>
-    <string name="setup_check_updates">Проверить обновления</string>
     <!-- %1$s = Buddy's version number. "update yourself" is what you can say to an agent: translate it. -->
-    <string name="setup_check_updates_info">У вас Buddy %1$s. Или попросите любого агента: «обновись».</string>
     <!-- Name of the App permissions screen. -->
     <string name="setup_app_permissions">Разрешения для приложений</string>
     <!-- "Trust" and "Hard" are names of approval modes on the App permissions screen: use the same words. Send, Pay, Delete are example buttons in other apps. -->
@@ -2019,10 +1997,6 @@
     <string name="check_open_settings">Открыть настройки</string>
     <string name="check_copy">Копировать отчёт</string>
     <string name="check_copied">Отчёт скопирован</string>
-    <string name="check_report">Сообщить об ошибке на GitHub</string>
-    <string name="check_report_title">Что уйдёт на GitHub</string>
-    <string name="check_report_text">Откроется новый issue на GitHub с этими данными. Ничего не отправится, пока вы не отправите его там, и его можно сначала изменить. Чаты, текст с экрана и уведомления никогда не включаются.</string>
-    <string name="check_report_open">Открыть GitHub</string>
     <plurals name="check_failed">
         <item quantity="one">%1$d проверка не прошла</item>
         <item quantity="few">%1$d проверки не прошли</item>
@@ -2449,8 +2423,6 @@
     <string name="tool_install_apk_info">Открывает установщик Android для приложения, собранного агентом; «Установить» нажимаете вы</string>
     <string name="tool_wait_for_install">Ожидание установки</string>
     <string name="tool_wait_for_install_info">Ждёт, пока вы установите или обновите приложение</string>
-    <string name="tool_update_buddy">Обновить Buddy</string>
-    <string name="tool_update_buddy_info">Проверяет, есть ли новый Buddy, и открывает обновление</string>
     <string name="tool_device_status">Состояние телефона</string>
     <string name="tool_device_status_info">Батарея, сеть, дата и время, свободная память</string>
     <string name="tool_notifications">Чтение уведомлений</string>

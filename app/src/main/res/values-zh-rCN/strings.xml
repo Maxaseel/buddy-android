@@ -214,36 +214,20 @@
 
     <!-- Buddy's own updates (GitHub version): notification, update sheet and messages. -->
     <!-- Notification category name in Android's notification settings for Buddy. -->
-    <string name="update_channel_name">Buddy 更新</string>
     <!-- Notification and sheet title. %1$s = the new version number, e.g. 2.1.14. -->
-    <string name="update_available_title">Buddy %1$s 现已推出</string>
     <!-- %1$s = the installed version number. -->
-    <string name="update_notification_text">当前版本为 %1$s。点按即可查看新功能并更新，你的对话会保留。</string>
     <!-- Verb: download and install the new version. Notification button and sheet button (half width). Keep short. -->
     <string name="update_action">更新</string>
     <!-- Notification button: stop update notifications. Keep short. -->
-    <string name="update_mute">不再通知</string>
     <!-- "Settings" = Buddy's own Settings tab (its Update notices switch). -->
-    <string name="update_muted">不会再发送更新通知。可在“设置”中重新开启。</string>
-    <string name="update_checking">正在检查更新…</string>
-    <string name="update_check_failed">无法连接到 GitHub，请稍后再试。</string>
     <!-- %1$s = the installed version number. -->
-    <string name="update_up_to_date">Buddy %1$s 已是最新版本。</string>
     <!-- Under the sheet title. %1$s = the installed version number. -->
-    <string name="update_sheet_text">当前版本为 %1$s。更新后，你的对话、设置和登录状态都会保留。</string>
     <!-- Sheet button (half width): close without updating. -->
-    <string name="update_later">稍后</string>
     <!-- On the Update button while the new version downloads. -->
-    <string name="update_downloading">正在下载…</string>
     <!-- "Update" = the button (update_action). -->
-    <string name="update_needs_permission">请允许 Buddy 安装应用，然后再次点按“更新”。</string>
     <!-- Why an update failed (%1$s of update_failed_manual). buddy.apk is a file name. -->
-    <string name="update_error_no_apk">此版本尚未提供 buddy.apk。</string>
     <!-- %1$s = the system's technical error message (usually English). -->
-    <string name="update_error_download">下载失败（%1$s）。</string>
-    <string name="update_error_not_newer">下载的文件不是更新版本的 Buddy，因此没有打开。</string>
     <!-- Message after a failed update. %1$s = what went wrong (an update_error_ sentence); %2$s = the web address of the latest release; %3$s = the web address of the update instructions. Obtainium is an app name. -->
-    <string name="update_failed_manual">%1$s你也可以从 %2$s 获取（buddy.apk），或使用 Obtainium 自动更新（参见 %3$s）。</string>
 
     <!-- Settings, Appearance: option names. -->
     <!-- Light/dark mode, segmented control: keep short. System = follow the phone's setting. -->
@@ -856,8 +840,6 @@
     <string name="hub_tool_asking">正在提问：%1$s</string>
     <string name="hub_tool_point_out">正在标出：%1$s</string>
     <string name="hub_tool_point_out_any">正在屏幕上标出位置</string>
-    <string name="hub_tool_update_download">正在下载 Buddy 更新</string>
-    <string name="hub_tool_update_check">正在检查 Buddy 更新</string>
     <!-- %1$s = what is searched for. -->
     <string name="hub_tool_web_search">正在搜索网页：%1$s</string>
     <!-- Reading a web page. %1$s = web address. -->
@@ -1455,11 +1437,7 @@
     <string name="voice_card_hint">请说批准或拒绝。</string>
     <string name="voice_card_yes">批准,同意,是,好,好的,可以,ok</string>
     <string name="voice_card_no">拒绝,不,不要,不行,停,取消</string>
-    <string name="setup_update_notices">更新通知</string>
-    <string name="setup_update_notices_info">Buddy 每天检查一次 GitHub，有新版本时会通知你。</string>
-    <string name="setup_check_updates">检查更新</string>
     <!-- %1$s = Buddy's version number. "update yourself" is what you can say to an agent: translate it. -->
-    <string name="setup_check_updates_info">当前为 Buddy %1$s。你也可以对任一智能体说：“更新你自己”。</string>
     <!-- Name of the App permissions screen. -->
     <string name="setup_app_permissions">应用权限</string>
     <!-- "Trust" and "Hard" are names of approval modes on the App permissions screen: use the same words. Send, Pay, Delete are example buttons in other apps. -->
@@ -1983,10 +1961,6 @@
     <string name="check_open_settings">打开设置</string>
     <string name="check_copy">复制报告</string>
     <string name="check_copied">报告已复制</string>
-    <string name="check_report">在 GitHub 上报告问题</string>
-    <string name="check_report_title">会发送到 GitHub 的内容</string>
-    <string name="check_report_text">这会打开一个已填好这些信息的新 GitHub issue。在你在那里提交之前不会发送任何内容，你也可以先修改。聊天、屏幕文字和通知绝不会包含在内。</string>
-    <string name="check_report_open">打开 GitHub</string>
     <plurals name="check_failed">
         <item quantity="other">%1$d 项检查未通过</item>
     </plurals>
@@ -2410,8 +2384,6 @@
     <string name="tool_install_apk_info">为智能体构建的应用打开 Android 安装程序，由你点按“安装”</string>
     <string name="tool_wait_for_install">等待安装</string>
     <string name="tool_wait_for_install_info">等到你安装或更新完应用</string>
-    <string name="tool_update_buddy">更新 Buddy</string>
-    <string name="tool_update_buddy_info">检查是否有新版 Buddy 并打开更新</string>
     <string name="tool_device_status">手机状态</string>
     <string name="tool_device_status_info">电量、网络、日期和时间、可用存储空间</string>
     <string name="tool_notifications">读取通知</string>

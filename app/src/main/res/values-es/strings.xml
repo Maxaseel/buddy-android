@@ -216,36 +216,20 @@
 
     <!-- Buddy's own updates (GitHub version): notification, update sheet and messages. -->
     <!-- Notification category name in Android's notification settings for Buddy. -->
-    <string name="update_channel_name">Actualizaciones de Buddy</string>
     <!-- Notification and sheet title. %1$s = the new version number, e.g. 2.1.14. -->
-    <string name="update_available_title">Buddy %1$s está disponible</string>
     <!-- %1$s = the installed version number. -->
-    <string name="update_notification_text">Tienes la versión %1$s. Toca para ver las novedades y actualizar; tus chats se conservan.</string>
     <!-- Verb: download and install the new version. Notification button and sheet button (half width). Keep short. -->
     <string name="update_action">Actualizar</string>
     <!-- Notification button: stop update notifications. Keep short. -->
-    <string name="update_mute">No avisarme</string>
     <!-- "Settings" = Buddy's own Settings tab (its Update notices switch). -->
-    <string name="update_muted">Ya no recibirás avisos de actualización. Vuelve a activarlos en Ajustes.</string>
-    <string name="update_checking">Buscando actualizaciones…</string>
-    <string name="update_check_failed">No se pudo conectar con GitHub. Inténtalo de nuevo más tarde.</string>
     <!-- %1$s = the installed version number. -->
-    <string name="update_up_to_date">Buddy %1$s está actualizado.</string>
     <!-- Under the sheet title. %1$s = the installed version number. -->
-    <string name="update_sheet_text">Tienes la versión %1$s. Al actualizar se conservan tus chats, ajustes y sesiones iniciadas.</string>
     <!-- Sheet button (half width): close without updating. -->
-    <string name="update_later">Más tarde</string>
     <!-- On the Update button while the new version downloads. -->
-    <string name="update_downloading">Descargando…</string>
     <!-- "Update" = the button (update_action). -->
-    <string name="update_needs_permission">Permite que Buddy instale apps y vuelve a tocar Actualizar.</string>
     <!-- Why an update failed (%1$s of update_failed_manual). buddy.apk is a file name. -->
-    <string name="update_error_no_apk">Esta versión todavía no incluye buddy.apk.</string>
     <!-- %1$s = the system's technical error message (usually English). -->
-    <string name="update_error_download">La descarga falló (%1$s).</string>
-    <string name="update_error_not_newer">El archivo descargado no es una versión más reciente de Buddy, así que no se abrió.</string>
     <!-- Message after a failed update. %1$s = what went wrong (an update_error_ sentence); %2$s = the web address of the latest release; %3$s = the web address of the update instructions. Obtainium is an app name. -->
-    <string name="update_failed_manual">%1$s También puedes descargarlo en %2$s (buddy.apk) o usar Obtainium para recibir actualizaciones automáticas (consulta %3$s).</string>
 
     <!-- Settings, Appearance: option names. -->
     <!-- Light/dark mode, segmented control: keep short. System = follow the phone's setting. -->
@@ -862,8 +846,6 @@
     <string name="hub_tool_asking">Preguntando: %1$s</string>
     <string name="hub_tool_point_out">Señalando: %1$s</string>
     <string name="hub_tool_point_out_any">Señalando algo en la pantalla</string>
-    <string name="hub_tool_update_download">Descargando la actualización de Buddy</string>
-    <string name="hub_tool_update_check">Buscando una actualización de Buddy</string>
     <!-- %1$s = what is searched for. -->
     <string name="hub_tool_web_search">Buscando en la web: %1$s</string>
     <!-- Reading a web page. %1$s = web address. -->
@@ -1454,11 +1436,7 @@
     <string name="voice_card_hint">Di aprobar o rechazar.</string>
     <string name="voice_card_yes">aprobar,aprobado,apruebo,sí,si,vale,ok,adelante</string>
     <string name="voice_card_no">rechazar,rechazado,rechazo,no,para,cancelar,cancela</string>
-    <string name="setup_update_notices">Avisos de actualización</string>
-    <string name="setup_update_notices_info">Buddy consulta GitHub una vez al día y te avisa cuando sale una nueva versión.</string>
-    <string name="setup_check_updates">Buscar actualizaciones</string>
     <!-- %1$s = Buddy's version number. "update yourself" is what you can say to an agent: translate it. -->
-    <string name="setup_check_updates_info">Tienes Buddy %1$s. O pídele a cualquier agente: “actualízate”.</string>
     <!-- Name of the App permissions screen. -->
     <string name="setup_app_permissions">Permisos de apps</string>
     <!-- "Trust" and "Hard" are names of approval modes on the App permissions screen: use the same words. Send, Pay, Delete are example buttons in other apps. -->
@@ -1981,10 +1959,6 @@
     <string name="check_open_settings">Abrir ajustes</string>
     <string name="check_copy">Copiar informe</string>
     <string name="check_copied">Informe copiado</string>
-    <string name="check_report">Informar un error en GitHub</string>
-    <string name="check_report_title">Qué va a GitHub</string>
-    <string name="check_report_text">Esto abre un nuevo issue de GitHub con estos datos ya rellenados. No se envía nada hasta que lo envíes allí, y puedes editarlo antes. Nunca se incluyen chats, texto de la pantalla ni notificaciones.</string>
-    <string name="check_report_open">Abrir GitHub</string>
     <plurals name="check_failed">
         <item quantity="one">Falló %1$d comprobación</item>
         <item quantity="other">Fallaron %1$d comprobaciones</item>
@@ -2409,8 +2383,6 @@
     <string name="tool_install_apk_info">Abre el instalador de Android para una app creada por un agente; tú tocas Instalar</string>
     <string name="tool_wait_for_install">Esperar una instalación</string>
     <string name="tool_wait_for_install_info">Espera hasta que hayas instalado o actualizado una app</string>
-    <string name="tool_update_buddy">Actualizar Buddy</string>
-    <string name="tool_update_buddy_info">Busca una nueva versión de Buddy y abre su actualización</string>
     <string name="tool_device_status">Estado del teléfono</string>
     <string name="tool_device_status_info">Batería, red, fecha y hora, almacenamiento libre</string>
     <string name="tool_notifications">Leer notificaciones</string>

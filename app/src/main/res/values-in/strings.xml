@@ -214,36 +214,20 @@
 
     <!-- Buddy's own updates (GitHub version): notification, update sheet and messages. -->
     <!-- Notification category name in Android's notification settings for Buddy. -->
-    <string name="update_channel_name">Update Buddy</string>
     <!-- Notification and sheet title. %1$s = the new version number, e.g. 2.1.14. -->
-    <string name="update_available_title">Buddy %1$s tersedia</string>
     <!-- %1$s = the installed version number. -->
-    <string name="update_notification_text">Versi Anda %1$s. Ketuk untuk melihat yang baru dan mengupdate; chat Anda tetap tersimpan.</string>
     <!-- Verb: download and install the new version. Notification button and sheet button (half width). Keep short. -->
     <string name="update_action">Update</string>
     <!-- Notification button: stop update notifications. Keep short. -->
-    <string name="update_mute">Jangan beri tahu</string>
     <!-- "Settings" = Buddy's own Settings tab (its Update notices switch). -->
-    <string name="update_muted">Tidak ada lagi notifikasi update. Aktifkan kembali di Setelan.</string>
-    <string name="update_checking">Memeriksa update…</string>
-    <string name="update_check_failed">Tidak dapat menghubungi GitHub. Coba lagi nanti.</string>
     <!-- %1$s = the installed version number. -->
-    <string name="update_up_to_date">Buddy %1$s sudah versi terbaru.</string>
     <!-- Under the sheet title. %1$s = the installed version number. -->
-    <string name="update_sheet_text">Versi Anda %1$s. Chat, setelan, dan login Anda tetap tersimpan setelah update.</string>
     <!-- Sheet button (half width): close without updating. -->
-    <string name="update_later">Nanti</string>
     <!-- On the Update button while the new version downloads. -->
-    <string name="update_downloading">Mendownload…</string>
     <!-- "Update" = the button (update_action). -->
-    <string name="update_needs_permission">Izinkan Buddy menginstal aplikasi, lalu ketuk Update lagi.</string>
     <!-- Why an update failed (%1$s of update_failed_manual). buddy.apk is a file name. -->
-    <string name="update_error_no_apk">Rilis ini belum memiliki buddy.apk.</string>
     <!-- %1$s = the system's technical error message (usually English). -->
-    <string name="update_error_download">Download gagal (%1$s).</string>
-    <string name="update_error_not_newer">File yang didownload bukan versi Buddy yang lebih baru, jadi tidak dibuka.</string>
     <!-- Message after a failed update. %1$s = what went wrong (an update_error_ sentence); %2$s = the web address of the latest release; %3$s = the web address of the update instructions. Obtainium is an app name. -->
-    <string name="update_failed_manual">%1$s Anda juga bisa mendapatkannya di %2$s (buddy.apk), atau dengan Obtainium untuk update otomatis (lihat %3$s).</string>
 
     <!-- Settings, Appearance: option names. -->
     <!-- Light/dark mode, segmented control: keep short. System = follow the phone's setting. -->
@@ -856,8 +840,6 @@
     <string name="hub_tool_asking">Bertanya: %1$s</string>
     <string name="hub_tool_point_out">Menunjukkan: %1$s</string>
     <string name="hub_tool_point_out_any">Menunjukkan sesuatu di layar</string>
-    <string name="hub_tool_update_download">Mendownload update Buddy</string>
-    <string name="hub_tool_update_check">Memeriksa update Buddy</string>
     <!-- %1$s = what is searched for. -->
     <string name="hub_tool_web_search">Menelusuri web: %1$s</string>
     <!-- Reading a web page. %1$s = web address. -->
@@ -1455,11 +1437,7 @@
     <string name="voice_card_hint">Ucapkan setujui atau tolak.</string>
     <string name="voice_card_yes">setujui,setuju,ya,oke,ok,lanjutkan,lakukan</string>
     <string name="voice_card_no">tolak,tidak,jangan,berhenti,batal,batalkan</string>
-    <string name="setup_update_notices">Notifikasi update</string>
-    <string name="setup_update_notices_info">Buddy memeriksa GitHub sekali sehari dan memberi tahu Anda saat ada versi baru.</string>
-    <string name="setup_check_updates">Periksa update</string>
     <!-- %1$s = Buddy's version number. "update yourself" is what you can say to an agent: translate it. -->
-    <string name="setup_check_updates_info">Anda memakai Buddy %1$s. Atau minta agen mana pun: “update dirimu”.</string>
     <!-- Name of the App permissions screen. -->
     <string name="setup_app_permissions">Izin aplikasi</string>
     <!-- "Trust" and "Hard" are names of approval modes on the App permissions screen: use the same words. Send, Pay, Delete are example buttons in other apps. -->
@@ -1984,10 +1962,6 @@
     <string name="check_open_settings">Buka setelan</string>
     <string name="check_copy">Salin laporan</string>
     <string name="check_copied">Laporan disalin</string>
-    <string name="check_report">Laporkan bug di GitHub</string>
-    <string name="check_report_title">Yang dikirim ke GitHub</string>
-    <string name="check_report_text">Ini membuka issue GitHub baru dengan detail ini sudah terisi. Tidak ada yang terkirim sampai kamu mengirimnya di sana, dan kamu bisa mengeditnya dulu. Chat, teks layar, dan notifikasi tidak pernah disertakan.</string>
-    <string name="check_report_open">Buka GitHub</string>
     <plurals name="check_failed">
         <item quantity="other">%1$d pemeriksaan gagal</item>
     </plurals>
@@ -2411,8 +2385,6 @@
     <string name="tool_install_apk_info">Membuka penginstal Android untuk aplikasi buatan agen; Anda yang mengetuk Instal</string>
     <string name="tool_wait_for_install">Tunggu instalasi</string>
     <string name="tool_wait_for_install_info">Menunggu sampai Anda menginstal atau mengupdate aplikasi</string>
-    <string name="tool_update_buddy">Update Buddy</string>
-    <string name="tool_update_buddy_info">Memeriksa versi Buddy baru dan membuka update-nya</string>
     <string name="tool_device_status">Status ponsel</string>
     <string name="tool_device_status_info">Baterai, jaringan, tanggal dan waktu, ruang penyimpanan kosong</string>
     <string name="tool_notifications">Baca notifikasi</string>

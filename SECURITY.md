@@ -4,7 +4,7 @@ Buddy lets AI agents use your phone, so its approval rules are its most importan
 
 ## Reporting a vulnerability
 
-Found a way for an agent to act without your approval, to approve for you, or to reach Buddy's phone tools without its token? Please don't post it publicly. Use [private vulnerability reporting](https://github.com/ghorbelhamdi/buddy-android/security/advisories/new) instead.
+Found a way for an agent to act without your approval, to approve for you, or to reach Buddy's phone tools without its token? Please don't post it publicly. Use [private vulnerability reporting](https://github.com/Maxaseel/buddy-android/security/advisories/new) instead.
 
 Helpful details: your Buddy version (GitHub or Play), the agent and model, what you asked, and the steps that let the agent get around the approval.
 

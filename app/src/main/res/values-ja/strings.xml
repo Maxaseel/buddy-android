@@ -159,23 +159,7 @@
     <string name="notice_open_chats">チャットを開く</string>
 
     <!-- Buddy's own updates (GitHub version): notification, update sheet and messages. -->
-    <string name="update_channel_name">Buddy のアップデート</string>
-    <string name="update_available_title">Buddy %1$s を利用できます</string>
-    <string name="update_notification_text">現在のバージョンは %1$s です。タップすると新機能を確認してアップデートできます。チャットはそのまま残ります。</string>
     <string name="update_action">アップデート</string>
-    <string name="update_mute">通知しない</string>
-    <string name="update_muted">アップデートの通知をオフにしました。「設定」の「アップデートの通知」で再びオンにできます。</string>
-    <string name="update_checking">アップデートを確認中…</string>
-    <string name="update_check_failed">GitHub に接続できませんでした。しばらくしてからもう一度お試しください。</string>
-    <string name="update_up_to_date">Buddy %1$s は最新バージョンです。</string>
-    <string name="update_sheet_text">現在のバージョンは %1$s です。アップデートしても、チャット、設定、ログイン状態はそのまま残ります。</string>
-    <string name="update_later">後で</string>
-    <string name="update_downloading">ダウンロード中…</string>
-    <string name="update_needs_permission">Buddy に「不明なアプリのインストール」を許可してから、もう一度「アップデート」をタップしてください。</string>
-    <string name="update_error_no_apk">このリリースにはまだ buddy.apk がありません。</string>
-    <string name="update_error_download">ダウンロードに失敗しました（%1$s）。</string>
-    <string name="update_error_not_newer">ダウンロードしたファイルは新しいバージョンの Buddy ではないため、開きませんでした。</string>
-    <string name="update_failed_manual">%1$s %2$s（buddy.apk）から入手することもできます。Obtainium を使うと自動でアップデートできます（%3$s を参照）。</string>
 
     <!-- Settings, Appearance: option names. -->
     <string name="prefs_theme_system">システム</string>
@@ -659,8 +643,6 @@
     <string name="hub_tool_asking">質問中：%1$s</string>
     <string name="hub_tool_point_out">マーク表示中：%1$s</string>
     <string name="hub_tool_point_out_any">画面上にマークを表示中</string>
-    <string name="hub_tool_update_download">Buddy のアップデートをダウンロード中</string>
-    <string name="hub_tool_update_check">Buddy のアップデートを確認中</string>
     <string name="hub_tool_web_search">ウェブを検索中：%1$s</string>
     <string name="hub_tool_web_fetch">%1$s を読み込み中</string>
     <string name="hub_tool_command">実行中：%1$s</string>
@@ -1117,10 +1099,6 @@
     <string name="voice_card_hint">承認か拒否と言ってください。</string>
     <string name="voice_card_yes">承認,しょうにん,はい,オーケー,ok,お願い</string>
     <string name="voice_card_no">拒否,きょひ,いいえ,だめ,ストップ,キャンセル</string>
-    <string name="setup_update_notices">アップデートの通知</string>
-    <string name="setup_update_notices_info">Buddy が 1 日 1 回 GitHub を確認し、新しいバージョンが公開されたらお知らせします。</string>
-    <string name="setup_check_updates">アップデートを確認</string>
-    <string name="setup_check_updates_info">現在のバージョンは Buddy %1$s です。どのエージェントにも「アップデートして」と頼めます。</string>
     <string name="setup_app_permissions">アプリの権限</string>
     <string name="setup_app_permissions_info">アプリごとに選べます。「信頼」ではエージェントがポップアップなしで操作し、「厳格」では送信、支払い、削除などの前に Buddy 自身が確認します。</string>
     <string name="setup_dev_mode">新しいチャットの Linux ツール</string>
@@ -1535,10 +1513,6 @@
     <string name="check_open_settings">設定を開く</string>
     <string name="check_copy">レポートをコピー</string>
     <string name="check_copied">レポートをコピーしました</string>
-    <string name="check_report">GitHub でバグを報告</string>
-    <string name="check_report_title">GitHub に送られる内容</string>
-    <string name="check_report_text">これらの情報を入力済みの新しい GitHub issue を開きます。そこで送信するまで何も送られず、先に編集もできます。チャット、画面のテキスト、通知は含まれません。</string>
-    <string name="check_report_open">GitHub を開く</string>
     <plurals name="check_failed">
         <item quantity="other">%1$d 件のチェックで問題があります</item>
     </plurals>
@@ -1962,8 +1936,6 @@
     <string name="tool_install_apk_info">エージェントが作ったアプリの Android インストーラを開きます。「インストール」はあなたがタップします</string>
     <string name="tool_wait_for_install">インストールを待つ</string>
     <string name="tool_wait_for_install_info">アプリのインストールや更新が終わるまで待ちます</string>
-    <string name="tool_update_buddy">Buddy をアップデート</string>
-    <string name="tool_update_buddy_info">新しい Buddy を確認し、アップデートを開きます</string>
     <string name="tool_device_status">スマートフォンの状態</string>
     <string name="tool_device_status_info">バッテリー、ネットワーク、日時、空き容量</string>
     <string name="tool_notifications">通知を読む</string>

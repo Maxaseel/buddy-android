@@ -173,23 +173,7 @@
     <string name="notice_open_chats">فتح المحادثات</string>
 
     <!-- Buddy's own updates (GitHub version): notification, update sheet and messages. -->
-    <string name="update_channel_name">تحديثات Buddy</string>
-    <string name="update_available_title">يتوفّر Buddy %1$s</string>
-    <string name="update_notification_text">لديك الإصدار %1$s. انقر للاطّلاع على الجديد والتحديث؛ ستبقى محادثاتك كما هي.</string>
     <string name="update_action">تحديث</string>
-    <string name="update_mute">إيقاف الإشعارات</string>
-    <string name="update_muted">لن تصلك إشعارات التحديث بعد الآن. يمكنك إعادة تفعيلها من الإعدادات.</string>
-    <string name="update_checking">جارٍ البحث عن تحديثات…</string>
-    <string name="update_check_failed">تعذّر الاتصال بـ GitHub. حاول مرة أخرى لاحقًا.</string>
-    <string name="update_up_to_date">لديك أحدث إصدار من Buddy: %1$s.</string>
-    <string name="update_sheet_text">لديك الإصدار %1$s. يحتفظ التحديث بمحادثاتك وإعداداتك وحالة تسجيل الدخول.</string>
-    <string name="update_later">لاحقًا</string>
-    <string name="update_downloading">جارٍ التنزيل…</string>
-    <string name="update_needs_permission">اسمح لـ Buddy بتثبيت التطبيقات، ثم انقر على «تحديث» مرة أخرى.</string>
-    <string name="update_error_no_apk">لا يتضمن هذا الإصدار ملف buddy.apk بعد.</string>
-    <string name="update_error_download">تعذّر التنزيل (%1$s).</string>
-    <string name="update_error_not_newer">الملف الذي تم تنزيله ليس إصدارًا أحدث من Buddy، لذا لم يُفتح.</string>
-    <string name="update_failed_manual">%1$s يمكنك أيضًا تنزيله من %2$s (الملف buddy.apk)، أو باستخدام Obtainium للحصول على تحديثات تلقائية (راجع %3$s).</string>
 
     <!-- Settings, Appearance: option names. -->
     <string name="prefs_theme_system">النظام</string>
@@ -692,8 +676,6 @@
     <string name="hub_tool_asking">يسأل: %1$s</string>
     <string name="hub_tool_point_out">يشير إلى: %1$s</string>
     <string name="hub_tool_point_out_any">يشير إلى شيء على الشاشة</string>
-    <string name="hub_tool_update_download">جارٍ تنزيل تحديث Buddy</string>
-    <string name="hub_tool_update_check">جارٍ البحث عن تحديث لـ Buddy</string>
     <string name="hub_tool_web_search">جارٍ البحث في الويب: %1$s</string>
     <string name="hub_tool_web_fetch">جارٍ قراءة %1$s</string>
     <string name="hub_tool_command">جارٍ تنفيذ: %1$s</string>
@@ -1168,10 +1150,6 @@
     <string name="voice_card_hint">قل موافق أو رفض.</string>
     <string name="voice_card_yes">موافق,أوافق,نعم,تمام,أوكي,نفّذ,نفذ</string>
     <string name="voice_card_no">رفض,أرفض,لا,توقف,إلغاء,ألغِ</string>
-    <string name="setup_update_notices">إشعارات التحديث</string>
-    <string name="setup_update_notices_info">يتحقق Buddy من GitHub مرة يوميًا ويُعلمك عند صدور إصدار جديد.</string>
-    <string name="setup_check_updates">البحث عن تحديثات</string>
-    <string name="setup_check_updates_info">لديك Buddy %1$s. أو اطلب من أي وكيل: «حدِّث نفسك».</string>
     <string name="setup_app_permissions">أذونات التطبيقات</string>
     <string name="setup_app_permissions_info">اختر لكل تطبيق: «موثوق» يتيح للوكيل العمل فيه دون نوافذ منبثقة، و«صارم» يعني أن Buddy نفسه يسألك قبل «إرسال» و«دفع» و«حذف»…</string>
     <string name="setup_dev_mode">أدوات Linux في المحادثات الجديدة</string>
@@ -1591,10 +1569,6 @@
     <string name="check_open_settings">فتح الإعدادات</string>
     <string name="check_copy">نسخ التقرير</string>
     <string name="check_copied">تم نسخ التقرير</string>
-    <string name="check_report">الإبلاغ عن خطأ على GitHub</string>
-    <string name="check_report_title">ما الذي يُرسل إلى GitHub</string>
-    <string name="check_report_text">يفتح هذا مشكلة جديدة على GitHub بهذه التفاصيل معبّأة. لا يُرسل شيء حتى ترسلها هناك، ويمكنك تعديلها أولًا. لا تُضمَّن المحادثات ولا نص الشاشة ولا الإشعارات أبدًا.</string>
-    <string name="check_report_open">فتح GitHub</string>
     <plurals name="check_failed">
         <item quantity="zero">لم يفشل أي فحص</item>
         <item quantity="one">فشل فحص واحد</item>
@@ -2023,8 +1997,6 @@
     <string name="tool_install_apk_info">تفتح أداة التثبيت في Android لتطبيق بناه وكيل؛ وأنت تنقر على «تثبيت»</string>
     <string name="tool_wait_for_install">انتظار التثبيت</string>
     <string name="tool_wait_for_install_info">تنتظر حتى تثبّت تطبيقًا أو تحدّثه</string>
-    <string name="tool_update_buddy">تحديث Buddy</string>
-    <string name="tool_update_buddy_info">تبحث عن إصدار جديد من Buddy وتفتح تحديثه</string>
     <string name="tool_device_status">حالة الهاتف</string>
     <string name="tool_device_status_info">البطارية والشبكة والتاريخ والوقت والمساحة الفارغة</string>
     <string name="tool_notifications">قراءة الإشعارات</string>

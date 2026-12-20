@@ -30,7 +30,6 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        if (intent.getBooleanExtra("update", false)) Updates.showSheet(this);
         if (intent.getBooleanExtra("newChat", false) && list != null) list.post(this::newChat);
         reopenLeftChat(intent);
     }
@@ -63,8 +62,6 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
             else startActivity(new Intent(this, OnboardingActivity.class));
         }
         // Needed for the "Buddy is hidden" notification after dragging the bubble away.
-        // from the "update available" notification
-        if (state == null && getIntent().getBooleanExtra("update", false)) Updates.showSheet(this);
         if (state == null && Prefs.onboarded(this)) reopenLeftChat(getIntent()); // (also when Android had closed the app)
         if (getIntent().getBooleanExtra("askMic", false) && !Voice.micAllowed(this)) {
             Voice.askMic(this, 3);

@@ -163,23 +163,7 @@
     <string name="notice_open_chats">Chats öffnen</string>
 
     <!-- Buddy's own updates (GitHub version): notification, update sheet and messages. -->
-    <string name="update_channel_name">Buddy-Updates</string>
-    <string name="update_available_title">Buddy %1$s ist verfügbar</string>
-    <string name="update_notification_text">Du hast %1$s. Tippe, um die Neuerungen zu sehen und zu aktualisieren; deine Chats bleiben erhalten.</string>
     <string name="update_action">Aktualisieren</string>
-    <string name="update_mute">Stummschalten</string>
-    <string name="update_muted">Keine Update-Hinweise mehr. Du kannst sie in den Einstellungen wieder einschalten.</string>
-    <string name="update_checking">Suche nach Updates…</string>
-    <string name="update_check_failed">GitHub ist nicht erreichbar. Versuche es später noch einmal.</string>
-    <string name="update_up_to_date">Buddy %1$s ist auf dem neuesten Stand.</string>
-    <string name="update_sheet_text">Du hast %1$s. Beim Aktualisieren bleiben deine Chats, Einstellungen und Anmeldungen erhalten.</string>
-    <string name="update_later">Später</string>
-    <string name="update_downloading">Lädt herunter…</string>
-    <string name="update_needs_permission">Erlaube Buddy, Apps zu installieren, und tippe dann noch einmal auf „Aktualisieren“.</string>
-    <string name="update_error_no_apk">Das Release enthält noch keine buddy.apk.</string>
-    <string name="update_error_download">Der Download ist fehlgeschlagen (%1$s).</string>
-    <string name="update_error_not_newer">Die heruntergeladene Datei ist keine neuere Buddy-Version und wurde daher nicht geöffnet.</string>
-    <string name="update_failed_manual">%1$s Du bekommst das Update auch unter %2$s (buddy.apk) oder über Obtainium mit automatischen Updates (siehe %3$s).</string>
 
     <!-- Settings, Appearance: option names. -->
     <string name="prefs_theme_system">System</string>
@@ -667,8 +651,6 @@
     <string name="hub_tool_asking">Fragt: %1$s</string>
     <string name="hub_tool_point_out">Zeigt dir: %1$s</string>
     <string name="hub_tool_point_out_any">Zeigt dir etwas auf dem Bildschirm</string>
-    <string name="hub_tool_update_download">Lädt das Buddy-Update herunter</string>
-    <string name="hub_tool_update_check">Sucht nach einem Buddy-Update</string>
     <string name="hub_tool_web_search">Sucht im Web: %1$s</string>
     <string name="hub_tool_web_fetch">Liest %1$s</string>
     <string name="hub_tool_command">Führt aus: %1$s</string>
@@ -1129,10 +1111,6 @@
     <string name="voice_card_hint">Sag genehmigen oder ablehnen.</string>
     <string name="voice_card_yes">genehmigen,genehmigt,ja,okay,ok,mach das,in ordnung</string>
     <string name="voice_card_no">ablehnen,abgelehnt,nein,stopp,abbrechen,nicht</string>
-    <string name="setup_update_notices">Update-Hinweise</string>
-    <string name="setup_update_notices_info">Buddy prüft einmal täglich GitHub und benachrichtigt dich, wenn eine neue Version da ist.</string>
-    <string name="setup_check_updates">Nach Updates suchen</string>
-    <string name="setup_check_updates_info">Du hast Buddy %1$s. Oder sag einem beliebigen Agenten: „Aktualisiere dich selbst“.</string>
     <string name="setup_app_permissions">App-Berechtigungen</string>
     <string name="setup_app_permissions_info">Wähle pro App: Bei „Frei“ arbeitet der Agent dort ohne Rückfragen; bei „Streng“ fragt Buddy dich selbst vor Senden, Bezahlen, Löschen …</string>
     <string name="setup_dev_mode">Linux-Tools in neuen Chats</string>
@@ -1549,10 +1527,6 @@
     <string name="check_open_settings">Einstellungen öffnen</string>
     <string name="check_copy">Bericht kopieren</string>
     <string name="check_copied">Bericht kopiert</string>
-    <string name="check_report">Fehler auf GitHub melden</string>
-    <string name="check_report_title">Was an GitHub geht</string>
-    <string name="check_report_text">Damit öffnet sich ein neues GitHub-Issue mit diesen Angaben. Nichts wird gesendet, bevor du es dort abschickst, und du kannst es vorher bearbeiten. Chats, Bildschirmtext und Benachrichtigungen sind nie dabei.</string>
-    <string name="check_report_open">GitHub öffnen</string>
     <plurals name="check_failed">
         <item quantity="one">%1$d Prüfung fehlgeschlagen</item>
         <item quantity="other">%1$d Prüfungen fehlgeschlagen</item>
@@ -1977,8 +1951,6 @@
     <string name="tool_install_apk_info">Öffnet den Android-Installer für eine App, die ein Agent gebaut hat; du tippst auf „Installieren“</string>
     <string name="tool_wait_for_install">Auf Installation warten</string>
     <string name="tool_wait_for_install_info">Wartet, bis du eine App installiert oder aktualisiert hast</string>
-    <string name="tool_update_buddy">Buddy aktualisieren</string>
-    <string name="tool_update_buddy_info">Sucht nach einem neuen Buddy und öffnet das Update</string>
     <string name="tool_device_status">Handy-Status</string>
     <string name="tool_device_status_info">Akku, Netzwerk, Datum und Uhrzeit, freier Speicher</string>
     <string name="tool_notifications">Benachrichtigungen lesen</string>

@@ -413,17 +413,6 @@ final class Tools {
                 props().put("path", strProp("Full path of the .apk inside Buddy's Linux, or its http://127.0.0.1 URL"))
                         .put("paths", new JSONObject().put("type", "array").put("items", new JSONObject().put("type", "string"))
                                 .put("description", "In place of path: several .apk files in Buddy's Linux, installed with one card (only without Android's dialog)"))));
-        if (Flavor.FDROID) { // F-Droid updates this build; the tool says where updates come from
-            t.put(tool("update_buddy",
-                    "Say how this Buddy gets its updates (it's the F-Droid build, which doesn't update itself). Use it when "
-                            + "the user asks to update Buddy or whether there's a new version.", props()));
-        } else {
-            t.put(tool("update_buddy",
-                    "Check whether a newer Buddy is out (the official GitHub release) and what's new; with install=true, "
-                            + "download it and open Android's installer. Use it when the user asks to update Buddy or whether "
-                            + "there's a new version. Only the user can tap Update.",
-                    props().put("install", boolProp("true: download the update and open the installer (after the user said yes)"))));
-        }
         t.put(tool("wait_for_install",
                 "After opening the Android installer for an APK, wait until the user has tapped Install/Update and confirmed. "
                         + "Returns as soon as the package is installed (at least min_version_code if given), or early if the "
@@ -779,7 +768,6 @@ final class Tools {
                 return text(phoneShell(a));
             case "point_out":
                 return text(pointOut(a));
-            case "update_buddy":
             case "install_apk":
             case "wait_for_install":
                 if (ruleRun()) return text("Not available in a notification rule's run. Tell the user what's needed instead.");
@@ -833,24 +821,6 @@ final class Tools {
         }
         Browser.touched(key);
         return answer.replace("call read_screen before going on", "call browser_read before going on");
-    }
-
-    /**
-     * The F-Droid build's answer to "update Buddy": an F-Droid app that installed it updates it; a copy installed some
-     * other way (its APK from the GitHub release) gets no updates until the user installs the normal buddy.apk.
-     */
-    private String fdroidUpdates() {
-        String by = null;
-        try {
-            by = svc.getPackageManager().getInstallSourceInfo(svc.getPackageName()).getInstallingPackageName();
-        } catch (Exception ignored) {
-        }
-        boolean fdroid = by != null && (by.contains("fdroid") || by.equals("com.looker.droidify") || by.contains("neo_store"));
-        if (fdroid) return "This Buddy is from F-Droid, which updates it: the user checks for updates in their F-Droid app.";
-        return "This is Buddy's F-Droid build, but no F-Droid app installed it (" + (by == null ? "installed from a file" : "installed by " + by)
-                + "), so nothing updates it. Tell the user: install the latest buddy.apk from "
-                + "https://github.com/ghorbelhamdi/buddy-android/releases/latest over it (chats and settings stay, and that one "
-                + "updates itself), or get Buddy from F-Droid.";
     }
 
     /**
@@ -916,12 +886,9 @@ final class Tools {
                 + (out.trim().isEmpty() ? " No output." : "\n" + out);
     }
 
-    /** update_buddy, install_apk and wait_for_install. */
+    /** install_apk and wait_for_install. */
     private String installs(String name, JSONObject a) throws Exception {
         switch (name) {
-            case "update_buddy":
-                if (Flavor.FDROID) return fdroidUpdates();
-                return updateBuddy(a.optBoolean("install", false));
             case "install_apk": {
                 JSONArray many = a.optJSONArray("paths");
                 if (many == null || many.length() == 0) return installApk(a.optString("path", null));
@@ -1079,13 +1046,13 @@ final class Tools {
 
     /** What a working helper (which works like its chat, see Helpers) still may not: what belongs to the chat itself. */
     private static final java.util.Set<String> WORKER_NO = new java.util.HashSet<>(java.util.Arrays.asList(
-            "team", "team_change", "team_start", "schedule_message", "add_notification_rule", "cancel_scheduled", "update_buddy",
+            "team", "team_change", "team_start", "schedule_message", "add_notification_rule", "cancel_scheduled",
             // (what opens on the user's own screen or reaches the user: the installer, the camera, the share sheet)
             "install_apk", "wait_for_install", "take_photo", "share", "notify", "point_out", "reply_notification"));
 
     /** Not for a helper (see Helpers): what reaches the user, the phone's own settings or a later time. */
     private static final java.util.Set<String> HELPER_NO = new java.util.HashSet<>(java.util.Arrays.asList(
-            "team", "team_change", "team_start", "phone_shell", "run_on_computer", "install_apk", "update_buddy", "wait_for_install", "schedule_message",
+            "team", "team_change", "team_start", "phone_shell", "run_on_computer", "install_apk", "wait_for_install", "schedule_message",
             "add_notification_rule",
             "cancel_scheduled", "notify", "share", "reply_notification", "point_out", "add_calendar_event", "set_alarm",
             "set_timer", "take_photo", "clipboard_write", "save_to_downloads"));
@@ -3417,7 +3384,7 @@ final class Tools {
                 android.content.pm.PackageInfo pi = pm.getPackageArchiveInfo(f.getPath(), 0);
                 if (pi == null || pi.applicationInfo == null) return path + " isn't an app Android can read. Nothing was installed.";
                 if (svc.getPackageName().equals(pi.packageName)) {
-                    return "That is Buddy itself, which isn't installed this way: its updates come with update_buddy. Nothing was installed.";
+                    return "That is Buddy itself, which can't be installed this way. Nothing was installed.";
                 }
                 pi.applicationInfo.sourceDir = pi.applicationInfo.publicSourceDir = f.getPath();
                 // (the app's own words, written by whoever built it: one line each, and short)
@@ -3458,33 +3425,6 @@ final class Tools {
             if (left != null) for (java.io.File f : left) f.delete();
             hold.delete();
         }
-    }
-
-    /** Buddy's own updates (see {@link Updates}). */
-    private String updateBuddy(boolean install) {
-        Updates.Release r;
-        try {
-            r = Updates.latest();
-        } catch (Exception e) {
-            return "Couldn't reach GitHub to check for updates (" + e.getMessage() + "). " + Updates.MANUAL;
-        }
-        String head = "Installed: Buddy " + BuildInfo.VERSION + ". Latest release: " + r.version + ".";
-        if (!r.newer()) return head + " Buddy is up to date.";
-        if (!install) {
-            return head + " An update is available. What's new:\n" + r.notes + "\n\nAsk the user if they want it now; "
-                    + "if yes, call update_buddy with install=true.";
-        }
-        svc.showStatus(svc.getString(R.string.tools_status_downloading, r.version));
-        String res = Updates.install(svc, r);
-        if (Updates.NEEDS_PERMISSION.equals(res)) {
-            return "Downloaded Buddy " + r.version + ", but Buddy isn't allowed to install apps yet. Android's settings page "
-                    + "for that is open now: ask the user to turn on 'Allow from this source' for Buddy, then call "
-                    + "update_buddy with install=true again.";
-        }
-        if (!Updates.OPENED.equals(res)) return res + " " + Updates.MANUAL;
-        return "The installer is open with Buddy " + r.version + ". Tell the user now, in one line, to tap Update (only "
-                + "they can): Buddy restarts once it's installed, which ends this task, and their chats stay. Then stop; "
-                + "don't call wait_for_install.";
     }
 
     private static void copy(java.io.InputStream in, java.io.OutputStream o) throws java.io.IOException {

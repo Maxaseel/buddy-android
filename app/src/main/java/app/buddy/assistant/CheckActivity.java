@@ -36,7 +36,6 @@ import static app.buddy.assistant.Ui.*;
  * bug report with) holds versions and results only: never chats, screen text or notifications.
  */
 public class CheckActivity extends Screen {
-    private static final String ISSUES = "https://github.com/ghorbelhamdi/buddy-android/issues/new?template=bug_report.yml";
     /** About what an agent, node and Alpine's packages need to install or update. */
     private static final long SPACE_NEEDED = 1024L * 1024 * 1024;
 
@@ -426,9 +425,6 @@ public class CheckActivity extends Screen {
             Toast.makeText(this, R.string.check_copied, Toast.LENGTH_SHORT).show();
         });
         body.addView(copy, topGap(16));
-        Button bug = button(this, getString(R.string.check_report), false);
-        bug.setOnClickListener(v -> reportBug());
-        body.addView(bug, topGap(8));
     }
 
     private LinearLayout resultRow(Result r) {
@@ -486,25 +482,6 @@ public class CheckActivity extends Screen {
             b.append(r.ok ? "OK    " : "FAIL  ").append(r.name).append(r.detail == null ? "" : ": " + r.detail).append('\n');
         }
         return b.toString();
-    }
-
-    /** A new GitHub issue with the form's fields filled in, after showing exactly what goes in them. */
-    private void reportBug() {
-        String extra = "Default agent: " + Account.nameOf(Prefs.backend(this)) + "\nAgents: " + agents()
-                + "\n\nCheck Buddy:\n" + failures();
-        String shown = getString(R.string.check_report_text) + "\n\n" + phone() + "\nBuddy " + buddy() + "\n" + extra;
-        confirmSheet(this, getString(R.string.check_report_title), shown, getString(R.string.check_report_open), false, () -> {
-            Uri u = Uri.parse(ISSUES).buildUpon()
-                    .appendQueryParameter("phone", phone())
-                    .appendQueryParameter("buddy", buddy())
-                    .appendQueryParameter("agent", Account.nameOf(Prefs.backend(this))) // a dropdown may not take it: in extra too
-                    .appendQueryParameter("extra", extra)
-                    .build();
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, u));
-            } catch (Exception ignored) {
-            }
-        });
     }
 
     private android.view.View divider() {

@@ -76,15 +76,6 @@ public class BuddyService extends AccessibilityService implements McpServer.Hand
         return instance;
     }
 
-    /** Update notices: Updates.maybeCheck asks GitHub at most once a day. */
-    private final Runnable updateCheck = new Runnable() {
-        @Override
-        public void run() {
-            if (!Flavor.FDROID) Updates.maybeCheck(BuddyService.this);
-            main.postDelayed(this, 6 * 3600_000L);
-        }
-    };
-
     @Override
     protected void onServiceConnected() {
         super.onServiceConnected();
@@ -141,7 +132,6 @@ public class BuddyService extends AccessibilityService implements McpServer.Hand
         main.postDelayed(() -> RemoteSession.ensure(this), 4000);
         main.postDelayed(() -> SshServer.ensure(this), 4000);
         main.postDelayed(() -> CodexRemote.ensure(this), 4000);
-        main.postDelayed(updateCheck, 20_000);
         Schedules.serviceStarted(this); // scheduled tasks' alarms, again after an update or a restart
         WarmUp.start(this); // the on-phone engine reads an agent's saved instructions again after an update
         Events.start(this); // and the events that start them (charger, Wi-Fi, Bluetooth, the day's first unlock)
@@ -488,7 +478,6 @@ public class BuddyService extends AccessibilityService implements McpServer.Hand
         SshServer.stop();
         CodexRemote.stop();
         WarmUp.end(this);
-        main.removeCallbacks(updateCheck);
         if (server != null) server.stop();
         if (autoPause != null) autoPause.stop();
         keepAwake.remove();
@@ -827,7 +816,7 @@ public class BuddyService extends AccessibilityService implements McpServer.Hand
                     && !"point_out".equals(tool) && !"wait".equals(tool) && !"list_apps".equals(tool)
                     && !Tools.SCHEDULING.contains(tool)
                     // installing: Android's installer asks the user, the agent doesn't touch the screen
-                    && !"update_buddy".equals(tool) && !"install_apk".equals(tool) && !"wait_for_install".equals(tool)
+                    && !"install_apk".equals(tool) && !"wait_for_install".equals(tool)
                     && !tool.startsWith("browser_") && !background) { // neither of those is the phone's screen
                 control.onActivity();
             }
@@ -959,7 +948,7 @@ public class BuddyService extends AccessibilityService implements McpServer.Hand
         return false;
     }
 
-    /** Agents waiting for the user to confirm an install (wait_for_install, update_buddy): touches are theirs. */
+    /** Agents waiting for the user to confirm an install (wait_for_install): touches are theirs. */
     volatile int installWaits;
 
     /** Android's package installer is in front (its Install/Update dialog). */

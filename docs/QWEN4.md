@@ -9,7 +9,7 @@ Buddy can run **Qwen4 35B-A3B** on the phone itself. Nothing you type or show it
 | **Phone** | Tested on a Snapdragon 8 Gen 3 with 16 GB of memory only. Others can try it: Buddy says so before the download |
 | **Storage** | 31 GB, and half a GB to spare |
 | **Memory** | About 6 GB while it runs |
-| **Buddy** | 2.9.0 or newer from [GitHub](https://github.com/ghorbelhamdi/buddy-android/releases/latest). F-Droid's version comes without Qwen4 |
+| **Buddy** | 2.9.0 or newer from [GitHub](https://github.com/Maxaseel/buddy-android/releases/latest). F-Droid's version comes without Qwen4 |
 | **OpenCode** | Installed in Buddy: it's the agent that works with on-phone models. Its free install is in Settings → Agents and models |
 
 ## Set it up
@@ -60,7 +60,7 @@ On the phone above, it reads 41 tokens a second on average (50 at best) and writ
 
 To remove it, tap **Remove** on its card in Models on this phone. A download that was stopped has its own button there.
 
-**Tried it on another phone?** [Tell us how it went](https://github.com/ghorbelhamdi/buddy-android/issues/new), with the phone, its chip and memory, and the speed the card showed. It helps whether it worked or not.
+**Tried it on another phone?** [Tell us how it went](https://github.com/Maxaseel/buddy-android/issues/new), with the phone, its chip and memory, and the speed the card showed. It helps whether it worked or not.
 
 ## How it works
 

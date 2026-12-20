@@ -166,23 +166,7 @@
     <string name="notice_open_chats">Sohbetleri aç</string>
 
     <!-- Buddy's own updates (GitHub version): notification, update sheet and messages. -->
-    <string name="update_channel_name">Buddy güncellemeleri</string>
-    <string name="update_available_title">Buddy %1$s kullanıma sunuldu</string>
-    <string name="update_notification_text">Sizdeki sürüm: %1$s. Yenilikleri görüp güncellemek için dokunun; sohbetleriniz korunur.</string>
     <string name="update_action">Güncelle</string>
-    <string name="update_mute">Bildirme</string>
-    <string name="update_muted">Artık güncelleme bildirimi gelmeyecek. Ayarlar\'dan yeniden açabilirsiniz.</string>
-    <string name="update_checking">Güncellemeler kontrol ediliyor…</string>
-    <string name="update_check_failed">GitHub\'a ulaşılamadı. Daha sonra tekrar deneyin.</string>
-    <string name="update_up_to_date">Buddy %1$s güncel.</string>
-    <string name="update_sheet_text">Sizdeki sürüm: %1$s. Güncelleme sohbetlerinizi, ayarlarınızı ve hesap girişlerinizi korur.</string>
-    <string name="update_later">Sonra</string>
-    <string name="update_downloading">İndiriliyor…</string>
-    <string name="update_needs_permission">Buddy\'nin uygulama yüklemesine izin verin, ardından Güncelle düğmesine tekrar dokunun.</string>
-    <string name="update_error_no_apk">Bu sürümde henüz buddy.apk yok.</string>
-    <string name="update_error_download">İndirme başarısız oldu (%1$s).</string>
-    <string name="update_error_not_newer">İndirilen dosya daha yeni bir Buddy sürümü değil, bu yüzden açılmadı.</string>
-    <string name="update_failed_manual">%1$s Uygulamayı %2$s adresinden (buddy.apk) de indirebilir veya otomatik güncellemeler için Obtainium\'u kullanabilirsiniz (bkz. %3$s).</string>
 
     <!-- Settings, Appearance: option names. -->
     <string name="prefs_theme_system">Sistem</string>
@@ -670,8 +654,6 @@
     <string name="hub_tool_asking">Soruluyor: %1$s</string>
     <string name="hub_tool_point_out">Gösteriyor: %1$s</string>
     <string name="hub_tool_point_out_any">Ekranda bir şey gösteriyor</string>
-    <string name="hub_tool_update_download">Buddy güncellemesi indiriliyor</string>
-    <string name="hub_tool_update_check">Buddy güncellemesi kontrol ediliyor</string>
     <string name="hub_tool_web_search">Web\'de aranıyor: %1$s</string>
     <string name="hub_tool_web_fetch">Okunuyor: %1$s</string>
     <string name="hub_tool_command">Çalıştırılıyor: %1$s</string>
@@ -1132,10 +1114,6 @@
     <string name="voice_card_hint">Onayla veya reddet deyin.</string>
     <string name="voice_card_yes">onayla,onaylıyorum,evet,tamam,olur,devam et</string>
     <string name="voice_card_no">reddet,reddediyorum,hayır,dur,iptal</string>
-    <string name="setup_update_notices">Güncelleme bildirimleri</string>
-    <string name="setup_update_notices_info">Buddy günde bir kez GitHub\'ı kontrol eder ve yeni bir sürüm çıktığında sizi bilgilendirir.</string>
-    <string name="setup_check_updates">Güncellemeleri kontrol et</string>
-    <string name="setup_check_updates_info">Sizdeki sürüm: Buddy %1$s. Ya da herhangi bir ajana şunu söyleyin: “kendini güncelle”.</string>
     <string name="setup_app_permissions">Uygulama izinleri</string>
     <string name="setup_app_permissions_info">Uygulama bazında seçin: Güven modunda ajan orada açılır pencere olmadan çalışır; Katı modda ise Gönder, Öde, Sil… öncesinde Buddy size kendisi sorar.</string>
     <string name="setup_dev_mode">Yeni sohbetlerde Linux araçları</string>
@@ -1550,10 +1528,6 @@
     <string name="check_open_settings">Ayarları aç</string>
     <string name="check_copy">Raporu kopyala</string>
     <string name="check_copied">Rapor kopyalandı</string>
-    <string name="check_report">GitHub\'da hata bildir</string>
-    <string name="check_report_title">GitHub\'a ne gider</string>
-    <string name="check_report_text">Bu, bu bilgilerle doldurulmuş yeni bir GitHub issue\'su açar. Orada gönderene kadar hiçbir şey gönderilmez ve önce düzenleyebilirsin. Sohbetler, ekran metni ve bildirimler asla eklenmez.</string>
-    <string name="check_report_open">GitHub\'ı aç</string>
     <plurals name="check_failed">
         <item quantity="one">%1$d kontrol başarısız</item>
         <item quantity="other">%1$d kontrol başarısız</item>
@@ -1978,8 +1952,6 @@
     <string name="tool_install_apk_info">Bir ajanın oluşturduğu uygulama için Android yükleyicisini açar; Yükle\'ye siz dokunursunuz</string>
     <string name="tool_wait_for_install">Yüklemeyi bekleme</string>
     <string name="tool_wait_for_install_info">Bir uygulamayı yükleyene veya güncelleyene kadar bekler</string>
-    <string name="tool_update_buddy">Buddy\'yi güncelleme</string>
-    <string name="tool_update_buddy_info">Yeni bir Buddy olup olmadığına bakar ve güncellemesini açar</string>
     <string name="tool_device_status">Telefon durumu</string>
     <string name="tool_device_status_info">Pil, ağ, tarih ve saat, boş depolama alanı</string>
     <string name="tool_notifications">Bildirimleri okuma</string>

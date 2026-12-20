@@ -232,36 +232,20 @@
 
     <!-- Buddy's own updates (GitHub version): notification, update sheet and messages. -->
     <!-- Notification category name in Android's notification settings for Buddy. -->
-    <string name="update_channel_name">Buddy updates</string>
     <!-- Notification and sheet title. %1$s = the new version number, e.g. 2.1.14. -->
-    <string name="update_available_title">Buddy %1$s is available</string>
     <!-- %1$s = the installed version number. -->
-    <string name="update_notification_text">You have %1$s. Tap to see what\'s new and update; your chats stay.</string>
     <!-- Verb: download and install the new version. Notification button and sheet button (half width). Keep short. -->
     <string name="update_action">Update</string>
     <!-- Notification button: stop update notifications. Keep short. -->
-    <string name="update_mute">Don\'t notify me</string>
     <!-- "Settings" = Buddy's own Settings tab (its Update notices switch). -->
-    <string name="update_muted">No more update notices. Turn them back on in Settings.</string>
-    <string name="update_checking">Checking for updates…</string>
-    <string name="update_check_failed">Couldn\'t reach GitHub. Try again later.</string>
     <!-- %1$s = the installed version number. -->
-    <string name="update_up_to_date">Buddy %1$s is up to date.</string>
     <!-- Under the sheet title. %1$s = the installed version number. -->
-    <string name="update_sheet_text">You have %1$s. Updating keeps your chats, settings and sign-ins.</string>
     <!-- Sheet button (half width): close without updating. -->
-    <string name="update_later">Later</string>
     <!-- On the Update button while the new version downloads. -->
-    <string name="update_downloading">Downloading…</string>
     <!-- "Update" = the button (update_action). -->
-    <string name="update_needs_permission">Allow Buddy to install apps, then tap Update again.</string>
     <!-- Why an update failed (%1$s of update_failed_manual). buddy.apk is a file name. -->
-    <string name="update_error_no_apk">The release has no buddy.apk yet.</string>
     <!-- %1$s = the system's technical error message (usually English). -->
-    <string name="update_error_download">The download failed (%1$s).</string>
-    <string name="update_error_not_newer">The downloaded file isn\'t a newer Buddy, so it wasn\'t opened.</string>
     <!-- Message after a failed update. %1$s = what went wrong (an update_error_ sentence); %2$s = the web address of the latest release; %3$s = the web address of the update instructions. Obtainium is an app name. -->
-    <string name="update_failed_manual">%1$s You can also get it at %2$s (buddy.apk), or with Obtainium for automatic updates (see %3$s).</string>
 
     <!-- Settings, Appearance: option names. -->
     <!-- Light/dark mode, segmented control: keep short. System = follow the phone's setting. -->
@@ -965,8 +949,6 @@
     <string name="hub_tool_point_out_any">Pointing something out on the screen</string>
     <!-- Step in the chat: the agent answers a notification through its reply field. %1$s = the reply (shortened). -->
     <string name="hub_tool_reply_notification">Replying: %1$s</string>
-    <string name="hub_tool_update_download">Downloading the Buddy update</string>
-    <string name="hub_tool_update_check">Checking for a Buddy update</string>
     <!-- %1$s = what is searched for. -->
     <string name="hub_tool_web_search">Searching the web: %1$s</string>
     <!-- Reading a web page. %1$s = web address. -->
@@ -1625,11 +1607,7 @@
     <string name="voice_card_hint">Say approve or deny.</string>
     <string name="voice_card_yes">approve,approved,yes,okay,ok,go ahead,do it</string>
     <string name="voice_card_no">deny,denied,no,stop,cancel,don\'t</string>
-    <string name="setup_update_notices">Update notices</string>
-    <string name="setup_update_notices_info">Buddy checks GitHub once a day and notifies you when a new version is out.</string>
-    <string name="setup_check_updates">Check for updates</string>
     <!-- %1$s = Buddy's version number. "update yourself" is what you can say to an agent: translate it. -->
-    <string name="setup_check_updates_info">You have Buddy %1$s. Or ask any agent: “update yourself”.</string>
     <!-- Name of the App permissions screen. -->
     <string name="setup_app_permissions">App permissions</string>
     <!-- "Trust" and "Hard" are names of approval modes on the App permissions screen: use the same words. Send, Pay, Delete are example buttons in other apps. -->
@@ -2238,10 +2216,6 @@
     <string name="check_open_settings">Open settings</string>
     <string name="check_copy">Copy report</string>
     <string name="check_copied">Report copied</string>
-    <string name="check_report">Report a bug on GitHub</string>
-    <string name="check_report_title">What goes to GitHub</string>
-    <string name="check_report_text">This opens a new GitHub issue with these details filled in. Nothing is sent until you submit it there, and you can edit it first. Chats, screen text and notifications are never included.</string>
-    <string name="check_report_open">Open GitHub</string>
     <plurals name="check_failed">
         <item quantity="one">%1$d check failed</item>
         <item quantity="other">%1$d checks failed</item>
@@ -2719,8 +2693,6 @@
     <string name="tool_install_apk_info">Opens Android\'s installer for an app an agent built; you tap Install</string>
     <string name="tool_wait_for_install">Wait for an install</string>
     <string name="tool_wait_for_install_info">Waits until you\'ve installed or updated an app</string>
-    <string name="tool_update_buddy">Update Buddy</string>
-    <string name="tool_update_buddy_info">Checks for a new Buddy and opens its update</string>
     <string name="tool_device_status">Phone status</string>
     <string name="tool_device_status_info">Battery, network, date and time, free storage</string>
     <string name="tool_notifications">Read notifications</string>

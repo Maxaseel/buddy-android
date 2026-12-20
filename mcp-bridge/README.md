@@ -1,6 +1,6 @@
 # Buddy phone bridge (stdio)
 
-**This needs the free Buddy app on your Android phone: [download the APK](https://github.com/ghorbelhamdi/buddy-android/releases/latest/download/buddy.apk) or see [Buddy on GitHub](https://github.com/ghorbelhamdi/buddy-android).** Buddy lets AI agents read your screen, tap and type, and asks before anything risky. No root, no adb.
+**This needs the free Buddy app on your Android phone: [download the APK](https://github.com/Maxaseel/buddy-android/releases/latest/download/buddy.apk) or see [Buddy on GitHub](https://github.com/Maxaseel/buddy-android).** Buddy lets AI agents read your screen, tap and type, and asks before anything risky. No root, no adb.
 
 Buddy's phone tools (read the screen, tap, type, scroll, open apps, screenshots, notifications, the background browser…) are an MCP server inside the Buddy app on your Android phone. This bridge speaks MCP over stdio and passes every request on to Buddy, for any MCP client that starts servers as a command. It has no dependencies (Node 18+).
 

@@ -2,7 +2,7 @@
 
 *Last updated: 1 December 2026*
 
-Buddy is an open-source Android app (Apache 2.0) by Hamdi Ghorbel. It lets an AI agent of your choice (Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot or Pi) use your phone's apps for you. This policy explains what data Buddy handles. The source code is public at https://github.com/ghorbelhamdi/buddy-android, so every statement here can be checked.
+Buddy is an open-source Android app (Apache 2.0) by Hamdi Ghorbel. It lets an AI agent of your choice (Claude Code, Codex, OpenCode, Antigravity, Grok, Copilot or Pi) use your phone's apps for you. This policy explains what data Buddy handles. The source code is public at https://github.com/Maxaseel/buddy-android, so every statement here can be checked.
 
 ## Buddy has no servers
 
@@ -76,4 +76,4 @@ Buddy is not directed at children under 13.
 
 ## Changes and contact
 
-Changes to this policy are published in this file, with their history in the repository. Questions: open an issue at https://github.com/ghorbelhamdi/buddy-android/issues or email duoboard.support@gmail.com.
+Changes to this policy are published in this file, with their history in the repository. Questions: open an issue at https://github.com/Maxaseel/buddy-android/issues or email duoboard.support@gmail.com.

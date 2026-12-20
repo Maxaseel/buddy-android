@@ -1554,41 +1554,6 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
         st.setPaddingRelative(dp(this, 16), dp(this, 10), dp(this, 16), dp(this, 10));
         ex.addView(st, full());
         ex.addView(divider(), lineParams());
-        if (!Flavor.FDROID) { // F-Droid updates its build itself
-            ex.addView(switchRow(this, getString(R.string.setup_update_notices), getString(R.string.setup_update_notices_info),
-                    Prefs.updateNotices(this), on -> {
-                Prefs.setUpdateNotices(this, on);
-                if (!on) Updates.cancel(this);
-                else Prefs.setUpdateNotified(this, ""); // notify again about a version muted before
-            }), full());
-            ex.addView(divider(), lineParams());
-            LinearLayout upd = listRow(this);
-            upd.setGravity(Gravity.CENTER_VERTICAL);
-            LinearLayout ut = column(this);
-            ut.addView(title(this, getString(R.string.setup_check_updates), 15));
-            ut.addView(text(this, getString(R.string.setup_check_updates_info, BuildInfo.VERSION), 13, MUTED), topGap(2));
-            upd.addView(ut, weight1());
-            upd.addView(icon(this, R.drawable.ms_chevron_right, MUTED, 20));
-            upd.setOnClickListener(v -> Updates.showSheet(this));
-            ex.addView(upd, full());
-            ex.addView(divider(), lineParams());
-        }
-        LinearLayout help = listRow(this);
-        help.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout hp = column(this);
-        hp.addView(title(this, getString(R.string.setup_help), 15));
-        hp.addView(text(this, getString(R.string.setup_help_info), 13, MUTED), topGap(2));
-        help.addView(hp, weight1());
-        help.addView(icon(this, R.drawable.ms_chevron_right, MUTED, 20));
-        help.setOnClickListener(v -> {
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(
-                        "https://github.com/ghorbelhamdi/buddy-android/blob/main/docs/GUIDE.md")));
-            } catch (Exception ignored) {
-            }
-        });
-        ex.addView(help, full());
-        ex.addView(divider(), lineParams());
         LinearLayout check = listRow(this);
         check.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout ck = column(this);
@@ -1601,7 +1566,7 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
         addCard(ex);
     }
 
-    /** The version, the licences and the privacy policy. */
+    /** The version and the licences. */
     private void footer() {
         TextView ver = monoText(this, "buddy " + BuildInfo.VERSION + " · " + getPackageName(), 12, MUTED);
         ver.setGravity(Gravity.CENTER);
@@ -1612,11 +1577,6 @@ public class SetupActivity extends Screen implements Account.Listener, RemoteSes
         lic.setPaddingRelative(0, dp(this, 8), 0, dp(this, 4));
         lic.setOnClickListener(v -> licences());
         list.addView(lic, full());
-        TextView priv = text(this, getString(R.string.setup_privacy_policy), 13, ACCENT_TEXT);
-        priv.setGravity(Gravity.CENTER);
-        priv.setPaddingRelative(0, dp(this, 4), 0, dp(this, 8));
-        priv.setOnClickListener(v -> openUrl(Ui.PRIVACY_URL));
-        list.addView(priv, full());
     }
 
     // ------------------------------------------------------------- setup card

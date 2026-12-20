@@ -161,23 +161,7 @@
     <string name="notice_open_chats">चैट खोलें</string>
 
     <!-- Buddy's own updates (GitHub version): notification, update sheet and messages. -->
-    <string name="update_channel_name">Buddy के अपडेट</string>
-    <string name="update_available_title">Buddy %1$s उपलब्ध है</string>
-    <string name="update_notification_text">आपके पास %1$s है. नया क्या है, यह देखने और अपडेट करने के लिए टैप करें; आपकी चैट बनी रहेंगी.</string>
     <string name="update_action">अपडेट करें</string>
-    <string name="update_mute">सूचना न दें</string>
-    <string name="update_muted">अब अपडेट की सूचनाएं नहीं मिलेंगी. इन्हें सेटिंग में फिर से चालू करें.</string>
-    <string name="update_checking">अपडेट की जांच की जा रही है…</string>
-    <string name="update_check_failed">GitHub से कनेक्ट नहीं हो सका. बाद में फिर से कोशिश करें.</string>
-    <string name="update_up_to_date">Buddy %1$s अप-टू-डेट है.</string>
-    <string name="update_sheet_text">आपके पास %1$s है. अपडेट करने पर आपकी चैट, सेटिंग और साइन-इन बने रहते हैं.</string>
-    <string name="update_later">बाद में</string>
-    <string name="update_downloading">डाउनलोड हो रहा है…</string>
-    <string name="update_needs_permission">Buddy को ऐप इंस्टॉल करने की अनुमति दें, फिर “अपडेट करें” पर दोबारा टैप करें.</string>
-    <string name="update_error_no_apk">इस रिलीज़ में अभी buddy.apk नहीं है.</string>
-    <string name="update_error_download">डाउनलोड नहीं हो सका (%1$s).</string>
-    <string name="update_error_not_newer">डाउनलोड की गई फ़ाइल Buddy का नया वर्शन नहीं है, इसलिए उसे नहीं खोला गया.</string>
-    <string name="update_failed_manual">%1$s आप इसे %2$s (buddy.apk) से भी पा सकते हैं या अपने-आप अपडेट पाने के लिए Obtainium का इस्तेमाल कर सकते हैं (%3$s देखें).</string>
 
     <!-- Settings, Appearance: option names. -->
     <string name="prefs_theme_system">सिस्टम</string>
@@ -664,8 +648,6 @@
     <string name="hub_tool_asking">पूछ रहा है: %1$s</string>
     <string name="hub_tool_point_out">दिखा रहा है: %1$s</string>
     <string name="hub_tool_point_out_any">स्क्रीन पर कुछ दिखा रहा है</string>
-    <string name="hub_tool_update_download">Buddy का अपडेट डाउनलोड कर रहा है</string>
-    <string name="hub_tool_update_check">Buddy के अपडेट की जांच कर रहा है</string>
     <string name="hub_tool_web_search">वेब पर खोज रहा है: %1$s</string>
     <string name="hub_tool_web_fetch">%1$s पढ़ रहा है</string>
     <string name="hub_tool_command">चला रहा है: %1$s</string>
@@ -1123,10 +1105,6 @@
     <string name="voice_card_hint">मंज़ूर या अस्वीकार कहें।</string>
     <string name="voice_card_yes">मंज़ूर,मंजूर,हाँ,हां,ठीक है,ओके,करो</string>
     <string name="voice_card_no">अस्वीकार,नहीं,रुको,रद्द,मत करो</string>
-    <string name="setup_update_notices">अपडेट की सूचनाएं</string>
-    <string name="setup_update_notices_info">Buddy दिन में एक बार GitHub पर जांच करता है और नया वर्शन आने पर आपको सूचना देता है.</string>
-    <string name="setup_check_updates">अपडेट की जांच करें</string>
-    <string name="setup_check_updates_info">आपके पास Buddy %1$s है. या किसी भी एजेंट से कहें: “खुद को अपडेट करें”.</string>
     <string name="setup_app_permissions">ऐप अनुमतियां</string>
     <string name="setup_app_permissions_info">हर ऐप के लिए चुनें: “भरोसा” से एजेंट वहां बिना पॉप-अप के काम कर सकता है; “सख़्त” का मतलब है कि Send, Pay, Delete… से पहले Buddy खुद आपसे पूछेगा.</string>
     <string name="setup_dev_mode">नई चैट में Linux टूल</string>
@@ -1542,10 +1520,6 @@
     <string name="check_open_settings">सेटिंग खोलें</string>
     <string name="check_copy">रिपोर्ट कॉपी करें</string>
     <string name="check_copied">रिपोर्ट कॉपी हो गई</string>
-    <string name="check_report">GitHub पर बग रिपोर्ट करें</string>
-    <string name="check_report_title">GitHub पर क्या जाएगा</string>
-    <string name="check_report_text">इससे इन जानकारियों के साथ एक नया GitHub issue खुलता है। जब तक आप उसे वहाँ सबमिट नहीं करते, कुछ नहीं भेजा जाता, और आप पहले उसे बदल सकते हैं। चैट, स्क्रीन का टेक्स्ट और सूचनाएँ कभी शामिल नहीं होतीं।</string>
-    <string name="check_report_open">GitHub खोलें</string>
     <plurals name="check_failed">
         <item quantity="one">%1$d जाँच विफल</item>
         <item quantity="other">%1$d जाँचें विफल</item>
@@ -1970,8 +1944,6 @@
     <string name="tool_install_apk_info">एजेंट के बनाए ऐप के लिए Android का इंस्टॉलर खोलता है; “इंस्टॉल करें” आप टैप करते हैं</string>
     <string name="tool_wait_for_install">इंस्टॉल का इंतज़ार</string>
     <string name="tool_wait_for_install_info">आपके ऐप इंस्टॉल या अपडेट करने तक इंतज़ार करता है</string>
-    <string name="tool_update_buddy">Buddy अपडेट करें</string>
-    <string name="tool_update_buddy_info">Buddy का नया वर्शन देखता है और उसका अपडेट खोलता है</string>
     <string name="tool_device_status">फ़ोन की स्थिति</string>
     <string name="tool_device_status_info">बैटरी, नेटवर्क, तारीख और समय, खाली स्टोरेज</string>
     <string name="tool_notifications">सूचनाएं पढ़ें</string>

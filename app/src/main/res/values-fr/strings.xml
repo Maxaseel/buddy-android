@@ -217,36 +217,20 @@
 
     <!-- Buddy's own updates (GitHub version): notification, update sheet and messages. -->
     <!-- Notification category name in Android's notification settings for Buddy. -->
-    <string name="update_channel_name">Mises à jour de Buddy</string>
     <!-- Notification and sheet title. %1$s = the new version number, e.g. 2.1.14. -->
-    <string name="update_available_title">Buddy %1$s est disponible</string>
     <!-- %1$s = the installed version number. -->
-    <string name="update_notification_text">Vous avez la version %1$s. Appuyez pour voir les nouveautés et mettre à jour ; vos discussions sont conservées.</string>
     <!-- Verb: download and install the new version. Notification button and sheet button (half width). Keep short. -->
     <string name="update_action">Mettre à jour</string>
     <!-- Notification button: stop update notifications. Keep short. -->
-    <string name="update_mute">Ne plus me notifier</string>
     <!-- "Settings" = Buddy's own Settings tab (its Update notices switch). -->
-    <string name="update_muted">Vous ne recevrez plus de notifications de mise à jour. Réactivez-les dans Paramètres.</string>
-    <string name="update_checking">Recherche de mises à jour…</string>
-    <string name="update_check_failed">Impossible de joindre GitHub. Réessayez plus tard.</string>
     <!-- %1$s = the installed version number. -->
-    <string name="update_up_to_date">Buddy %1$s est à jour.</string>
     <!-- Under the sheet title. %1$s = the installed version number. -->
-    <string name="update_sheet_text">Vous avez la version %1$s. La mise à jour conserve vos discussions, vos paramètres et vos connexions.</string>
     <!-- Sheet button (half width): close without updating. -->
-    <string name="update_later">Plus tard</string>
     <!-- On the Update button while the new version downloads. -->
-    <string name="update_downloading">Téléchargement…</string>
     <!-- "Update" = the button (update_action). -->
-    <string name="update_needs_permission">Autorisez Buddy à installer des applis, puis appuyez à nouveau sur Mettre à jour.</string>
     <!-- Why an update failed (%1$s of update_failed_manual). buddy.apk is a file name. -->
-    <string name="update_error_no_apk">Cette version ne contient pas encore de fichier buddy.apk.</string>
     <!-- %1$s = the system's technical error message (usually English). -->
-    <string name="update_error_download">Le téléchargement a échoué (%1$s).</string>
-    <string name="update_error_not_newer">Le fichier téléchargé n\'est pas une version plus récente de Buddy, il n\'a donc pas été ouvert.</string>
     <!-- Message after a failed update. %1$s = what went wrong (an update_error_ sentence); %2$s = the web address of the latest release; %3$s = the web address of the update instructions. Obtainium is an app name. -->
-    <string name="update_failed_manual">%1$s Vous pouvez aussi télécharger la mise à jour sur %2$s (buddy.apk), ou utiliser Obtainium pour les mises à jour automatiques (voir %3$s).</string>
 
     <!-- Settings, Appearance: option names. -->
     <!-- Light/dark mode, segmented control: keep short. System = follow the phone's setting. -->
@@ -863,8 +847,6 @@
     <string name="hub_tool_asking">Question : %1$s</string>
     <string name="hub_tool_point_out">Indication : %1$s</string>
     <string name="hub_tool_point_out_any">Indication à l’écran</string>
-    <string name="hub_tool_update_download">Téléchargement de la mise à jour de Buddy</string>
-    <string name="hub_tool_update_check">Recherche d\'une mise à jour de Buddy</string>
     <!-- %1$s = what is searched for. -->
     <string name="hub_tool_web_search">Recherche sur le Web : %1$s</string>
     <!-- Reading a web page. %1$s = web address. -->
@@ -1455,11 +1437,7 @@
     <string name="voice_card_hint">Dites approuver ou refuser.</string>
     <string name="voice_card_yes">approuver,approuve,approuvé,oui,ok,d\'accord,vas-y</string>
     <string name="voice_card_no">refuser,refuse,refusé,non,stop,annuler,annule</string>
-    <string name="setup_update_notices">Notifications de mise à jour</string>
-    <string name="setup_update_notices_info">Buddy consulte GitHub une fois par jour et vous prévient quand une nouvelle version est disponible.</string>
-    <string name="setup_check_updates">Rechercher des mises à jour</string>
     <!-- %1$s = Buddy's version number. "update yourself" is what you can say to an agent: translate it. -->
-    <string name="setup_check_updates_info">Vous avez Buddy %1$s. Vous pouvez aussi demander à n\'importe quel agent : « mets-toi à jour ».</string>
     <!-- Name of the App permissions screen. -->
     <string name="setup_app_permissions">Autorisations des applis</string>
     <!-- "Trust" and "Hard" are names of approval modes on the App permissions screen: use the same words. Send, Pay, Delete are example buttons in other apps. -->
@@ -1982,10 +1960,6 @@
     <string name="check_open_settings">Ouvrir les paramètres</string>
     <string name="check_copy">Copier le rapport</string>
     <string name="check_copied">Rapport copié</string>
-    <string name="check_report">Signaler un bug sur GitHub</string>
-    <string name="check_report_title">Ce qui va sur GitHub</string>
-    <string name="check_report_text">Ceci ouvre un nouveau ticket GitHub avec ces détails déjà remplis. Rien n’est envoyé avant que tu le soumettes là-bas, et tu peux le modifier d’abord. Les discussions, le texte de l’écran et les notifications ne sont jamais inclus.</string>
-    <string name="check_report_open">Ouvrir GitHub</string>
     <plurals name="check_failed">
         <item quantity="one">%1$d vérification a échoué</item>
         <item quantity="other">%1$d vérifications ont échoué</item>
@@ -2410,8 +2384,6 @@
     <string name="tool_install_apk_info">Ouvre l\'installateur d\'Android pour une appli créée par un agent ; vous appuyez sur Installer</string>
     <string name="tool_wait_for_install">Attendre une installation</string>
     <string name="tool_wait_for_install_info">Attend que vous ayez installé ou mis à jour une appli</string>
-    <string name="tool_update_buddy">Mettre à jour Buddy</string>
-    <string name="tool_update_buddy_info">Cherche une nouvelle version de Buddy et ouvre sa mise à jour</string>
     <string name="tool_device_status">État du téléphone</string>
     <string name="tool_device_status_info">Batterie, réseau, date et heure, stockage libre</string>
     <string name="tool_notifications">Lire les notifications</string>

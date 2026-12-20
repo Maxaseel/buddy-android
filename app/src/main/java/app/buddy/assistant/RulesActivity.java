@@ -568,10 +568,6 @@ public class RulesActivity extends Screen {
             t.setPaddingRelative(0, dp(this, 8), 0, 0);
             c.addView(t);
         }
-        TextView policy = text(this, getString(R.string.ui_privacy_policy), 14, ACCENT_TEXT);
-        policy.setPaddingRelative(0, dp(this, 10), 0, 0);
-        policy.setOnClickListener(v -> Ui.openLink(this, Ui.PRIVACY_URL));
-        c.addView(policy);
         LinearLayout btns = row(this);
         btns.setPaddingRelative(0, dp(this, 18), 0, 0);
         Button no = button(this, getString(R.string.ui_no_thanks), false);
